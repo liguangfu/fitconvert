@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const Fit = require('../site/static/js/fit.js');
-const Formats = require('../site/static/js/formats.js');
+const Fit = require('../src/scripts/fit.js');
+const Formats = require('../src/scripts/formats.js');
 const Decoder = (await import('./vendor/sdk/src/decoder.js')).default;
 const Stream = (await import('./vendor/sdk/src/stream.js')).default;
 
@@ -391,7 +391,7 @@ test('UI date helpers round-trip a recorded timezone', () => {
   // ui.js bootstraps itself against the DOM on load; the date helpers under
   // test are pure, so a minimal stub is enough to import the module in Node.
   globalThis.document = { readyState: 'loading', addEventListener() {} };
-  require('../site/static/js/ui.js'); // publishes itself on globalThis.UI
+  require('../src/scripts/ui.js'); // publishes itself on globalThis.UI
   const UI = globalThis.UI;
   delete globalThis.document;
   const instant = new Date(Date.UTC(2026, 4, 12, 6, 30, 0));

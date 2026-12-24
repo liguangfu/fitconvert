@@ -1,0 +1,71 @@
+---
+/**
+ * `/convert/{from}-to-{to}/` — one page per conversion pair.
+ *
+ * These are the programmatic SEO pages: each has its own title, description,
+ * FAQ and copy, but reuses the converter workbench with the format pair
+ * preselected through `data-from` / `data-to`.
+ */
+import ToolPage from '../../components/ToolPage.astro';
+import { convert, formatName, pairSlug, requireTool, relatedTools } from '../../lib/data';
+import { scriptUrls } from '../../lib/assets';
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  jsonLdBlocks,
+  webAppJsonLd,
+  type Crumb,
+  type PageMeta,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  const tool = requireTool('convert');
+  return convert.pairs.map((pair) => ({
+    params: { pair: pairSlug(pair.from, pair.to) },
+    props: { pair, tool },
+  }));
+}
+
+const { pair, tool } = Astro.props;
+
+const path = `/convert/${pairSlug(pair.from, pair.to)}/`;
+
+const page: PageMeta = {
+  title: pair.title,
+  description: pair.description,
+  path,
+  h1: pair.h1,
+  lede: pair.lede,
+};
+
+const crumbs: Crumb[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Convert', href: '/convert/' },
+  { label: pair.h1 },
+];
+
+const jsonld = jsonLdBlocks(
+  webAppJsonLd(pair.h1, path, pair.description),
+  faqJsonLd(pair.faq),
+  breadcrumbJsonLd(crumbs),
+);
+
+const wb = {
+  from: pair.from,
+  to: pair.to,
+  fromName: formatName(pair.from),
+  toName: formatName(pair.to),
+};
+---
+
+<ToolPage
+  page={page}
+  jsonld={jsonld}
+  scripts={scriptUrls(tool.scripts)}
+  crumbs={crumbs}
+  workbench="convert"
+  wb={wb}
+  steps={tool.steps}
+  faq={pair.faq}
+  related={relatedTools(tool.related)}
+/>

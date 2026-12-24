@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerates site/static/js/profile-data.js from the official Garmin FIT profile.
+ * Regenerates src/scripts/profile-data.js from the official Garmin FIT profile.
  *
  * Usage:
  *   node scripts/gen-profile.mjs [path-or-url-to-profile.js]
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const outFile = path.join(root, 'site/static/js/profile-data.js');
+const outFile = path.join(root, 'src/scripts/profile-data.js');
 
 const DEFAULT_URL =
   'https://unpkg.com/@garmin/fitsdk@21.158.0/src/profile.js';

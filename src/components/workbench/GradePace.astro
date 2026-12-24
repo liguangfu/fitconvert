@@ -1,0 +1,62 @@
+---
+interface Props {
+  pace?: string;
+  distance?: string;
+  climb?: string;
+}
+
+const { pace = '', distance = '', climb = '' } = Astro.props;
+---
+
+<div class="workbench" data-tool="grade-pace" data-pace={pace} data-distance={distance} data-climb={climb}>
+  <div class="workbench-head">
+    <h2>Describe the course</h2>
+    <span class="badge badge-accent">Instant</span>
+  </div>
+  <div class="workbench-body">
+    <div class="field">
+      <label for="flat-pace">Your flat pace (minutes per kilometre)</label>
+      <input type="text" id="flat-pace" value="5:00" inputmode="numeric">
+      <p class="hint">The pace you can hold on flat ground, for example 5:00.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="course-distance">Course distance (km)</label>
+        <input type="number" id="course-distance" min="0" step="0.01" placeholder="21.1">
+      </div>
+      <div class="field">
+        <label for="course-climb">Total climb (m)</label>
+        <input type="number" id="course-climb" min="0" step="1" placeholder="450">
+      </div>
+    </div>
+    <div class="btn-row mb-2">
+      <button class="btn btn-sm" id="fill-from-totals" type="button">Use these totals as a single leg</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Distance (km)</th>
+            <th>Gradient (%)</th>
+            <th class="num">Adjusted pace</th>
+            <th class="num">Time</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="legs-body"></tbody>
+      </table>
+    </div>
+
+    <div class="btn-row mt-2">
+      <button class="btn btn-sm" id="add-leg" type="button">Add a leg</button>
+      <button class="btn btn-primary" id="run" type="button">Calculate</button>
+      <button class="btn btn-ghost" id="reset" type="button">Clear</button>
+      <span class="muted small" id="status"></span>
+    </div>
+
+    <div id="summary"></div>
+    <div id="result"></div>
+  </div>
+</div>

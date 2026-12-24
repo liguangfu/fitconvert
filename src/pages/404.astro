@@ -1,0 +1,56 @@
+---
+/**
+ * `dist/404.html`.
+ *
+ * Cloudflare Workers needs this file at the root: with
+ * `not_found_handling = "404-page"` it answers unmatched paths with it. Without
+ * it, every unknown URL would return 200 and the site would be an infinite soft
+ * 404.
+ */
+import Base from '../layouts/Base.astro';
+import { relatedTools } from '../lib/data';
+import type { PageMeta } from '../lib/seo';
+
+const page: PageMeta = {
+  title: 'Page not found',
+  description: 'The page you asked for does not exist.',
+  path: '/404.html',
+  h1: 'Page not found',
+  noindex: true,
+};
+
+const popular = relatedTools([
+  'convert',
+  'repair-fit',
+  'trim',
+  'viewer',
+  'pace-calculator',
+  'merge',
+]);
+---
+
+<Base page={page}>
+  <div class="container">
+    <div class="page-hero">
+      <h1>Page not found</h1>
+      <p>The page you asked for does not exist. It may have moved, or the link may have a typo in it.</p>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/">Go to the home page</a>
+      <a class="btn" href="/tools/">Browse all tools</a>
+    </div>
+
+    <section class="section">
+      <h2>Popular tools</h2>
+      <div class="grid">
+        {popular.map((tool) => (
+          <a class="card card-link" href={tool.path}>
+            <h3>{tool.h1}</h3>
+            <p>{tool.lede}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

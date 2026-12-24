@@ -1,11 +1,15 @@
 # Cloudflare Workers Static Assets configuration for sportfitfile.com
 #
 # The site is fully static: `dist/` is the complete deployable artifact and
-# every tool runs in the visitor's browser. The Rust binary is a build-time
-# generator only and is not deployed.
+# every tool runs in the visitor's browser. There is no Worker script.
 #
-# Deploy with:
-#   ./server/target/release/sportfitfile.exe gen
+# `dist/` is produced by `npm run build` (Astro). Deploy with Git — connect the
+# repository under Workers & Pages and set the build command to `npm run build`.
+# Workers Builds uses the Wrangler version from package.json and generates its
+# own API token, so no local login is needed.
+#
+# To deploy by hand instead:
+#   npm run build
 #   npx wrangler deploy
 #
 # Reference: https://developers.cloudflare.com/workers/static-assets/
@@ -19,5 +23,6 @@ directory = "./dist"
 
 # Without this, unmatched paths return a bare 404 instead of dist/404.html.
 # Keep it explicit: Cloudflare does not infer it from the presence of the file
-# the way Pages does.
+# the way Pages does. A missing 404 page is worse than a plain 404 — every
+# unknown URL would return 200 and the site would be an infinite soft 404.
 not_found_handling = "404-page"

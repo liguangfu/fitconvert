@@ -1,0 +1,23 @@
+# Cloudflare Workers reads this from the published directory.
+#
+# Syntax errors fail silently — the deploy succeeds and the headers are simply
+# missing. Verify after every deploy:
+#   curl -sI https://sportfitfile.com/ | grep -i 'content-security\|x-content-type'
+#   curl -sI https://sportfitfile.com/_astro/<hashed>.js | grep -i cache-control
+#
+# Limits: 100 rules, 2000 characters per line, one `*` per pattern.
+#
+# Two rules on purpose. `/*` carries security headers only and `/_astro/*`
+# carries the cache header: Cloudflare merges values when two matching rules set
+# the same header, so putting Cache-Control in both would produce a broken
+# combined value. HTML keeps the Workers default of
+# `public, max-age=0, must-revalidate`, which is what it should get.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' https://map.qq.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.qq.com https://*.map.qq.com; font-src 'self'; connect-src 'self' https://map.qq.com https://*.map.qq.com https://apis.map.qq.com
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

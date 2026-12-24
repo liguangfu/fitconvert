@@ -1,0 +1,75 @@
+---
+import Dropzone from '../Dropzone.astro';
+---
+
+<div class="workbench" data-tool="viewer">
+  <div class="workbench-head">
+    <h2>Drop a file to inspect it</h2>
+    <span class="badge badge-accent">Runs in your browser</span>
+  </div>
+  <div class="workbench-body">
+    <Dropzone
+      title="Drop a FIT, GPX or TCX file here, or click to browse"
+      hint="Read locally — nothing is uploaded, so private routes stay private"
+      accept=".fit,.gpx,.tcx"
+    />
+
+    <div id="summary" hidden></div>
+
+    <div id="viewer-body" hidden>
+      <div class="map-box" id="viewer-map"></div>
+
+      <h3>Sensor channels</h3>
+      <div id="viewer-charts" class="chart-grid"></div>
+
+      <h3 class="mt-3">Laps</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lap</th>
+              <th>Start</th>
+              <th class="num">Duration</th>
+              <th class="num">Distance</th>
+              <th class="num">Avg HR</th>
+              <th class="num">Avg power</th>
+            </tr>
+          </thead>
+          <tbody id="viewer-laps-body"></tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-3">Messages in this file</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Message</th>
+              <th class="num">Number</th>
+              <th class="num">Count</th>
+              <th class="num">Fields</th>
+            </tr>
+          </thead>
+          <tbody id="viewer-messages-body"></tbody>
+        </table>
+      </div>
+
+      <div class="field mt-3" hidden>
+        <label for="viewer-export">Export this activity</label>
+        <select id="viewer-export">
+          <option value="">Choose a format…</option>
+          <option value="gpx">GPX</option>
+          <option value="tcx">TCX</option>
+          <option value="csv">CSV</option>
+          <option value="json">JSON</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="result"></div>
+  </div>
+  <div class="workbench-foot">
+    <button class="btn btn-ghost" id="reset" type="button" disabled>Start over</button>
+    <span class="muted small" id="status"></span>
+  </div>
+</div>

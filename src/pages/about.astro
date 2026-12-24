@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { site } from '../lib/data';
+import type { Crumb, PageMeta } from '../lib/seo';
+
+const page: PageMeta = {
+  title: `About ${site.domain} — Browser-Based Activity File Tools`,
+  description:
+    'How sportfitfile.com works, why files never leave your browser, and how the FIT codec keeps your data intact.',
+  path: '/about/',
+  h1: `About ${site.name}`,
+  lede: 'Browser-based tools for the activity files that sports watches and bike computers write.',
+};
+
+const crumbs: Crumb[] = [{ label: 'Home', href: '/' }, { label: 'About' }];
+---
+
+<Base page={page}>
+  <div class="container">
+    <Breadcrumb crumbs={crumbs} />
+
+    <div class="page-hero">
+      <h1>{page.h1}</h1>
+      <p>{page.lede}</p>
+    </div>
+
+    <div class="prose">
+      <h2>What this site is for</h2>
+      <p>
+        Every sports watch writes its own flavour of activity file, and sooner or later one of them
+        does something awkward: it records in the wrong timezone, it splits a ride across two files,
+        it dies mid-session and leaves a file that no platform will accept, or it records a route you
+        would rather not publish.
+      </p>
+      <p>
+        The tools here do those jobs. They convert between FIT, GPX, TCX, CSV and JSON, repair
+        damaged recordings, and edit the parts of an activity you want to change.
+      </p>
+
+      <h2>How your files are handled</h2>
+      <p>
+        Every file is read by JavaScript running in the page you are looking at. The bytes never
+        leave your device: there is no upload step, no temporary storage and no queue. When you
+        press a button, the result is written straight back to your disk.
+      </p>
+      <p>
+        This is not a policy choice bolted on afterwards, it is how the tools are built. A route can
+        show where you live, so the safest place to process it is on your own machine.
+      </p>
+
+      <h2>How the FIT codec works</h2>
+      <p>
+        FIT is a binary format, and editing it safely means understanding it properly. The codec on
+        this site parses the file into a list of messages, keeps every field with its original bytes,
+        and writes the file back out with a recalculated checksum. Fields you do not touch are
+        written back exactly as they were read, so nothing is lost to rounding or to a conversion
+        through an intermediate format.
+      </p>
+      <p>
+        The output is checked against Garmin's own decoder as part of the test suite, so a file this
+        site writes is a file Garmin's tools can read.
+      </p>
+
+      <h2>What this site does not do</h2>
+      <ul>
+        <li>It does not upload, store or share your activities.</li>
+        <li>It does not set cookies and it does not load third-party analytics.</li>
+        <li>It does not ask for an account, an email address or a payment card.</li>
+        <li>It does not put a file size limit or a daily limit on anything.</li>
+      </ul>
+
+      <h2>Formats supported</h2>
+      <ul>
+        <li><strong>FIT</strong> — the binary format used by Garmin and most modern devices.</li>
+        <li><strong>GPX</strong> — the XML route format every mapping tool understands.</li>
+        <li><strong>TCX</strong> — Garmin's XML activity format, which keeps laps.</li>
+        <li><strong>CSV</strong> and <strong>JSON</strong> — for spreadsheets and scripts.</li>
+      </ul>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,5 @@
+{
+  "type": "commonjs",
+  "//": "The files in this directory are classic browser scripts with a UMD wrapper, not ES modules. They publish themselves on the global namespace (Fit, Formats, UI, Charts) and are loaded with `defer` in a fixed order. The root package.json declares \"type\": \"module\" for Astro's own tooling, which would make Node parse these as ESM and silently take the browser branch of the UMD wrapper. This file keeps them CommonJS so the test suite can require() them.",
+  "private": true
+}

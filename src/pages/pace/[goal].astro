@@ -1,0 +1,163 @@
+---
+/**
+ * `/pace/{race}-in-{time}/` — the 48 programmatic SEO pages.
+ *
+ * Copy comes from the templates in `pace.json` with `{race}`, `{raceTitle}`,
+ * `{time}`, `{pace}`, `{paceMile}` and `{distance}` substituted. The embedded
+ * calculator is prefilled with the distance in metres and the time in seconds,
+ * which is what `pace-calculator.js` expects.
+ */
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Faq from '../../components/Faq.astro';
+import PaceCalculator from '../../components/workbench/PaceCalculator.astro';
+import { pace, requireTool } from '../../lib/data';
+import { scriptUrls } from '../../lib/assets';
+import {
+  allRacesWithGoals,
+  buildSplits,
+  fill,
+  type RaceWithGoals,
+} from '../../lib/pace';
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  jsonLdBlocks,
+  type Crumb,
+  type PageMeta,
+} from '../../lib/seo';
+import type { Qa } from '../../lib/schema';
+
+export function getStaticPaths() {
+  const races = allRacesWithGoals(pace.races);
+  return races.flatMap((race) =>
+    race.pages.map((goal) => ({
+      // One segment: `/pace/marathon-in-3h30/`, matching the URLs that are
+      // already indexed. The race slug is part of the goal slug itself.
+      params: { goal: goal.path.split('/').filter(Boolean).pop() },
+      props: { race, goal, races },
+    })),
+  );
+}
+
+const { race, goal, races } = Astro.props as {
+  race: RaceWithGoals;
+  goal: RaceWithGoals['pages'][number];
+  races: RaceWithGoals[];
+};
+
+const replacements = {
+  race: race.name,
+  raceTitle: race.title,
+  time: goal.timeLabel,
+  pace: goal.paceLabel,
+  paceMile: goal.paceMileLabel,
+  distance: goal.distanceLabel,
+};
+
+const faq: Qa[] = pace.faq.map((item) => ({
+  q: fill(item.q, replacements),
+  a: fill(item.a, replacements),
+}));
+
+const page: PageMeta = {
+  title: fill(pace.pageTitle, replacements),
+  description: fill(pace.pageDescription, replacements),
+  path: goal.path,
+  h1: fill(pace.pageH1, replacements),
+  lede: fill(pace.pageLede, replacements),
+};
+
+const crumbs: Crumb[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Pace charts', href: '/pace/' },
+  { label: race.title, href: `/pace/${race.slug}/` },
+  { label: goal.timeLabel },
+];
+
+const jsonld = jsonLdBlocks(faqJsonLd(faq), breadcrumbJsonLd(crumbs));
+
+const { splits, partial, partialLabel } = buildSplits(race.meters, goal.seconds);
+
+const calculator = requireTool('pace-calculator');
+const scripts = scriptUrls(calculator.scripts);
+---
+
+<Base page={page} jsonld={jsonld} scripts={scripts}>
+  <div class="container">
+    <Breadcrumb crumbs={crumbs} />
+
+    <div class="page-hero">
+      <h1>{page.h1}</h1>
+      <p>{page.lede}</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-label">Pace</div>
+        <div class="stat-value">{goal.paceLabel}<span class="stat-unit"> /km</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Pace</div>
+        <div class="stat-value">{goal.paceMileLabel}<span class="stat-unit"> /mi</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Finish time</div>
+        <div class="stat-value">{goal.timeLabel}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Distance</div>
+        <div class="stat-value">{goal.distanceLabel}<span class="stat-unit"> km</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Speed</div>
+        <div class="stat-value">{goal.speedLabel}<span class="stat-unit"> km/h</span></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Kilometre splits</h2>
+      <p class="muted">Hold this pace for every kilometre and you finish in {goal.timeLabel}.{partial && ` The last split covers the remaining ${partialLabel} km.`}</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">Kilometre</th>
+              <th class="num">Split</th>
+              <th class="num">Cumulative</th>
+            </tr>
+          </thead>
+          <tbody>
+            {splits.map((split) => (
+              <tr>
+                <td class="num">{split.km}</td>
+                <td class="num">{split.split}</td>
+                <td class="num">{split.cumulative}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Adjust the numbers</h2>
+      <p class="muted">Change the distance or the time and everything recalculates, including the projections for other races.</p>
+      <PaceCalculator distance={String(race.meters)} time={String(goal.seconds)} />
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <Faq faq={faq} />
+    </section>
+
+    <section class="section">
+      <h2>Other {race.title} goals</h2>
+      <ul class="inline-list">
+        {race.pages.map((item) => (
+          <li><a class="btn btn-sm" href={item.path}>{item.timeLabel}</a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

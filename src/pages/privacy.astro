@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import type { Crumb, PageMeta } from '../lib/seo';
+
+const page: PageMeta = {
+  title: 'Privacy — Your Activity Files Never Leave Your Device',
+  description:
+    'No uploads, no cookies, no third-party analytics. Read exactly what sportfitfile.com does and does not collect.',
+  path: '/privacy/',
+  h1: 'Privacy',
+  lede: 'Your activity files never leave your device, and this site does not track you.',
+};
+
+const crumbs: Crumb[] = [{ label: 'Home', href: '/' }, { label: 'Privacy' }];
+---
+
+<Base page={page}>
+  <div class="container">
+    <Breadcrumb crumbs={crumbs} />
+
+    <div class="page-hero">
+      <h1>{page.h1}</h1>
+      <p>Short version: your activity files never leave your device, and this site does not track you.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Your activity files</h2>
+      <p>
+        Files you open on this site are read by code running in your browser. They are not uploaded,
+        not copied to a server, not cached and not shared. The result of a conversion or an edit is
+        written back to your own disk. Closing the tab discards everything.
+      </p>
+      <p>
+        You can check this yourself: open your browser's network panel, load a file and run a tool.
+        No request carrying your activity is made.
+      </p>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        This site sets no cookies, uses no advertising trackers and loads no third-party analytics.
+        It does not store anything in your browser's local storage either.
+      </p>
+
+      <h2>Server logs</h2>
+      <p>
+        Like any web server, the machine that serves this site keeps short-lived request logs so that
+        it can stay online and spot abuse. Those logs can contain the page you asked for, the time,
+        your browser's user agent and an IP address. They are rotated and deleted automatically and
+        are not used to build a profile of you.
+      </p>
+
+      <h2>Maps</h2>
+      <p>
+        When a map key is configured, the route map loads the Tencent Maps SDK, which requests map
+        tiles from Tencent. Those requests contain the area of the map being drawn, which is derived
+        from the activity you opened. If no key is configured, the route is drawn on a canvas inside
+        this page and no request is made at all.
+      </p>
+
+      <h2>Links to other sites</h2>
+      <p>
+        Some pages link to other sites, for example to the platforms that accept these files. Once you
+        follow such a link, the privacy policy of that site applies.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        If something here is unclear, the <a href="/about/">about page</a> explains how the tools work
+        in more detail.
+      </p>
+    </div>
+  </div>
+</Base>

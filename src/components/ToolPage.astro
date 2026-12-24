@@ -1,0 +1,54 @@
+---
+/**
+ * The tool landing page layout: breadcrumb, hero, workbench, how-it-works,
+ * FAQ and related tools. Shared by `/tools/{slug}/`, `/convert/` and every
+ * `/convert/{from}-to-{to}/` page.
+ */
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+import Related from '../components/Related.astro';
+import Workbench from '../components/workbench/Workbench.astro';
+import type { PageMeta, Crumb } from '../lib/seo';
+import type { Qa, Step } from '../lib/schema';
+
+interface Props {
+  page: PageMeta;
+  jsonld: Array<Record<string, unknown>>;
+  scripts: string[];
+  crumbs: Crumb[];
+  workbench: string;
+  wb?: Record<string, string>;
+  steps: Step[];
+  faq: Qa[];
+  related: Array<{ path: string; h1: string; lede: string }>;
+}
+
+const { page, jsonld, scripts, crumbs, workbench, wb, steps, faq, related } = Astro.props;
+---
+
+<Base page={page} jsonld={jsonld} scripts={scripts}>
+  <div class="container">
+    <Breadcrumb crumbs={crumbs} />
+
+    <div class="page-hero">
+      <h1>{page.h1}</h1>
+      <p>{page.lede}</p>
+    </div>
+
+    <Workbench name={workbench} wb={wb} />
+
+    <section class="section">
+      <h2>How it works</h2>
+      <Steps steps={steps} />
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <Faq faq={faq} />
+    </section>
+
+    <Related items={related} />
+  </div>
+</Base>

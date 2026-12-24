@@ -1,0 +1,58 @@
+---
+/**
+ * `/tools/{slug}/` — one landing page per tool.
+ *
+ * The `convert` tool is excluded: it lives at `/convert/` and is rendered by
+ * `src/pages/convert/index.astro`.
+ */
+import ToolPage from '../../components/ToolPage.astro';
+import { tools, relatedTools } from '../../lib/data';
+import { scriptUrls } from '../../lib/assets';
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  jsonLdBlocks,
+  toolJsonLd,
+  type Crumb,
+  type PageMeta,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return tools
+    .filter((tool) => tool.slug !== 'convert')
+    .map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+const { tool } = Astro.props;
+
+const page: PageMeta = {
+  title: tool.title,
+  description: tool.description,
+  path: tool.path,
+  h1: tool.h1,
+  lede: tool.lede,
+};
+
+const crumbs: Crumb[] = [
+  { label: 'Home', href: '/' },
+  { label: 'All tools', href: '/tools/' },
+  { label: tool.h1 },
+];
+
+const jsonld = jsonLdBlocks(
+  toolJsonLd(tool),
+  faqJsonLd(tool.faq),
+  breadcrumbJsonLd(crumbs),
+);
+---
+
+<ToolPage
+  page={page}
+  jsonld={jsonld}
+  scripts={scriptUrls(tool.scripts)}
+  crumbs={crumbs}
+  workbench={tool.workbench}
+  steps={tool.steps}
+  faq={tool.faq}
+  related={relatedTools(tool.related)}
+/>

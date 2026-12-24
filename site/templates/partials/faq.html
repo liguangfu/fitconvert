@@ -1,8 +1,0 @@
-<div class="faq">
-  {% for item in page.faq %}
-  <details{% if loop.first %} open{% endif %}>
-    <summary>{{ item.q }}</summary>
-    <p>{{ item.a }}</p>
-  </details>
-  {% endfor %}
-</div>

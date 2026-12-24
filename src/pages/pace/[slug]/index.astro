@@ -1,0 +1,71 @@
+---
+/**
+ * `/pace/{race}/` — the goal-time index for one distance.
+ */
+import Base from '../../../layouts/Base.astro';
+import { pace } from '../../../lib/data';
+import { allRacesWithGoals } from '../../../lib/pace';
+import { breadcrumbJsonLd, jsonLdBlocks, type Crumb, type PageMeta } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  const races = allRacesWithGoals(pace.races);
+  return races.map((race) => ({ params: { slug: race.slug }, props: { race, races } }));
+}
+
+const { race, races } = Astro.props;
+
+const path = `/pace/${race.slug}/`;
+
+const page: PageMeta = {
+  title: `${race.title} Pace Chart — Goal Times, Pace and Splits`,
+  description: `Every goal time for the ${race.name}, with the pace you need per kilometre and per mile and the split for each kilometre.`,
+  path,
+  h1: `${race.title} pace charts`,
+  lede: `Choose a goal time for the ${race.name}. Every page shows the pace you need and the split for each kilometre.`,
+};
+
+const crumbs: Crumb[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Pace charts', href: '/pace/' },
+  { label: race.title },
+];
+
+const jsonld = jsonLdBlocks(breadcrumbJsonLd(crumbs));
+---
+
+<Base page={page} jsonld={jsonld}>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/pace/">Pace charts</a></li>
+        <li>{race.title}</li>
+      </ol>
+    </nav>
+
+    <div class="page-hero">
+      <h1>{race.title} pace charts</h1>
+      <p>Choose a goal time for the {race.distanceLabel}. Every page shows the pace you need, the split for each kilometre and the times that goal implies for other distances.</p>
+    </div>
+
+    <section class="section">
+      <div class="grid">
+        {race.pages.map((item) => (
+          <a class="card card-link" href={item.path}>
+            <h3>{race.title} in {item.timeLabel}</h3>
+            <p>{item.paceLabel} per kilometre · {item.paceMileLabel} per mile</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Other distances</h2>
+      <ul class="inline-list">
+        {races.map((other) => (
+          <li><a class="btn btn-sm" href={`/pace/${other.slug}/`}>{other.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

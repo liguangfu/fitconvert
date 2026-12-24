@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { home, groupedTools, pairCards, site } from '../lib/data';
+import { faqJsonLd, jsonLdBlocks, websiteJsonLd, type PageMeta } from '../lib/seo';
+
+const page: PageMeta = {
+  title: site.name,
+  description: site.description,
+  path: '/',
+  h1: home.heroTitle,
+  lede: home.heroLede,
+  ogType: 'website',
+};
+
+const categories = groupedTools();
+const pairs = pairCards();
+const jsonld = jsonLdBlocks(websiteJsonLd(), faqJsonLd(home.faq));
+---
+
+<Base page={page} jsonld={jsonld}>
+  <section class="home-hero">
+    <div class="container">
+      <h1>{home.heroTitle}</h1>
+      <p class="lede">{home.heroLede}</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href={home.primaryCta.href}>{home.primaryCta.label}</a>
+        <a class="btn" href={home.secondaryCta.href}>{home.secondaryCta.label}</a>
+      </div>
+      <ul class="trust-row">
+        {home.trust.map((item) => (
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {categories.map((category) => (
+        <>
+          <div class="section-head">
+            <h2>{category.name}</h2>
+            <p>{category.blurb}</p>
+          </div>
+          <div class="grid mb-2">
+            {category.tools.map((tool) => (
+              <a
+                class={`card card-link${category.tools.length === 1 ? ' card-wide' : ''}`}
+                href={tool.path}
+              >
+                <div>
+                  <h3>{tool.h1}</h3>
+                  <p>{tool.lede}</p>
+                </div>
+                <div class="card-foot"><span class="badge badge-accent">{tool.badge}</span></div>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Every conversion in one place</h2>
+        <p>Pick the pair you need. Each page opens the converter with the formats already chosen.</p>
+      </div>
+      <div class="grid">
+        {pairs.map((pair) => (
+          <a class="card card-link" href={`/convert/${pair.slug}/`}>
+            <h3>{pair.fromName} to {pair.toName}</h3>
+            <p>{pair.blurb}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Why these tools work the way they do</h2>
+      <div class="grid">
+        {home.features.map((feature) => (
+          <div class="card">
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Common questions</h2>
+      <Faq faq={home.faq} />
+    </div>
+  </section>
+</Base>

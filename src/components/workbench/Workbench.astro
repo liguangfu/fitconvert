@@ -1,0 +1,60 @@
+---
+/**
+ * Dispatches `tool.workbench` from `tools.json` to the matching component.
+ *
+ * The Rust generator did this with a template include; Astro needs an explicit
+ * map because component references must be statically resolvable.
+ */
+import Convert from './Convert.astro';
+import Repair from './Repair.astro';
+import TimeAdjuster from './TimeAdjuster.astro';
+import SportChanger from './SportChanger.astro';
+import FieldStripper from './FieldStripper.astro';
+import Trim from './Trim.astro';
+import Merge from './Merge.astro';
+import Viewer from './Viewer.astro';
+import PaceCalculator from './PaceCalculator.astro';
+import GradePace from './GradePace.astro';
+
+interface Props {
+  name: string;
+  /** Passed through to the converter and the calculators. */
+  wb?: Record<string, string>;
+}
+
+const { name, wb = {} } = Astro.props;
+
+const WORKBENCHES: Record<string, unknown> = {
+  convert: Convert,
+  repair: Repair,
+  'time-adjuster': TimeAdjuster,
+  'sport-changer': SportChanger,
+  'field-stripper': FieldStripper,
+  trim: Trim,
+  merge: Merge,
+  viewer: Viewer,
+  'pace-calculator': PaceCalculator,
+  'grade-pace': GradePace,
+};
+
+const Component = WORKBENCHES[name] as
+  | ((props: Record<string, string>) => unknown)
+  | undefined;
+
+if (!Component) {
+  throw new Error(
+    `tools.json names workbench "${name}", which has no component in src/components/workbench/Workbench.astro`,
+  );
+}
+---
+
+<Component
+  from={wb.from ?? ''}
+  to={wb.to ?? ''}
+  fromName={wb.fromName ?? ''}
+  toName={wb.toName ?? ''}
+  distance={wb.distance ?? ''}
+  time={wb.time ?? ''}
+  pace={wb.pace ?? ''}
+  climb={wb.climb ?? ''}
+/>

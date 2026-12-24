@@ -1,0 +1,24 @@
+---
+interface Props {
+  items: Array<{ path: string; h1: string; lede: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="section">
+    <div class="section-head">
+      <h2>Related tools</h2>
+      <p>Everything below runs in your browser as well.</p>
+    </div>
+    <div class="grid">
+      {items.map((item) => (
+        <a class="card card-link" href={item.path}>
+          <h3>{item.h1}</h3>
+          <p>{item.lede}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

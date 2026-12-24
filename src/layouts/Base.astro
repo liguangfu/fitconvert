@@ -1,0 +1,70 @@
+---
+/**
+ * The single page shell.
+ *
+ * Kept deliberately close to the minijinja `layout.html` it replaces: the head
+ * order, the robots directive, the canonical/OG/Twitter tags and the script
+ * placement at the end of `<body>` all matter for how the pages were indexed,
+ * so nothing here is reordered for style.
+ */
+import { site } from '../lib/data';
+import { stylesheetUrl } from '../lib/assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { PageMeta } from '../lib/seo';
+
+interface Props {
+  page: PageMeta;
+  /** Already-parsed JSON-LD objects, rendered in order. */
+  jsonld?: Array<Record<string, unknown>>;
+  /** Hashed script URLs, loaded in order with `defer`. */
+  scripts?: string[];
+}
+
+const { page, jsonld = [], scripts = [] } = Astro.props;
+
+const canonical = `${site.baseUrl}${page.path}`;
+// JSON-LD is serialised into a <script> element, so a literal `</script>` in
+// the data would end the element early. Escape the angle brackets.
+const jsonLdText = (value: Record<string, unknown>) =>
+  JSON.stringify(value).replace(/</g, '\\u003c');
+---
+
+<!DOCTYPE html>
+<html lang={site.locale}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page.title}</title>
+<meta name="description" content={page.description}>
+<link rel="canonical" href={canonical}>
+<meta name="theme-color" content={site.themeColor}>
+{page.noindex
+  ? <meta name="robots" content="noindex, follow">
+  : <meta name="robots" content="index, follow, max-image-preview:large">}
+<meta property="og:type" content={page.ogType ?? 'website'}>
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={page.title}>
+<meta property="og:description" content={page.description}>
+<meta property="og:url" content={canonical}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={page.title}>
+<meta name="twitter:description" content={page.description}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href={stylesheetUrl}>
+{jsonld.map((item) => (
+  <script type="application/ld+json" set:html={jsonLdText(item)} />
+))}
+</head>
+<body>
+<Header currentPath={page.path} />
+<main id="main">
+<slot />
+</main>
+<Footer />
+{scripts.map((src) => (
+  <script is:inline src={src} defer></script>
+))}
+</body>
+</html>

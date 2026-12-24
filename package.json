@@ -1,0 +1,23 @@
+{
+  "name": "sportfitfile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based tools for FIT, GPX and TCX activity files.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node tests/fit.test.mjs",
+    "test:browser": "node tests/browser.smoke.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,26 @@
+---
+import { site } from '../lib/data';
+
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      {site.footer.columns.map((column) => (
+        <div>
+          <h3>{column.title}</h3>
+          <ul>
+            {column.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">{site.footer.note}</p>
+      <p class="mb-0">&copy; {year} {site.name}</p>
+    </div>
+  </div>
+</footer>
