@@ -1,0 +1,8 @@
+<ol class="steps">
+  {% for step in page.steps %}
+  <li>
+    <h3>{{ step.title }}</h3>
+    <p>{{ step.text }}</p>
+  </li>
+  {% endfor %}
+</ol>

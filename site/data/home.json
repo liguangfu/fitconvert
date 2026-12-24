@@ -1,0 +1,48 @@
+{
+  "heroTitle": "Your activity files, fixed in your browser",
+  "heroLede": "Convert between FIT, GPX, TCX, CSV and JSON, repair recordings that will not upload, and edit the parts of an activity you would rather change. Every file is parsed on your own device and never sent anywhere.",
+  "primaryCta": { "label": "Convert a file", "href": "/convert/" },
+  "secondaryCta": { "label": "Repair a corrupted FIT file", "href": "/tools/repair-fit/" },
+  "trust": [
+    "Files never leave your device",
+    "No account, no email",
+    "No file size limit",
+    "Works offline once loaded"
+  ],
+  "features": [
+    {
+      "title": "Private by design",
+      "text": "The file is read from your disk, decoded by JavaScript in this page and written back to your disk. There is no upload step, so there is nothing to leak."
+    },
+    {
+      "title": "Lossless editing",
+      "text": "Records you do not touch are written back byte for byte. Only the fields you change are rewritten, and the checksum is recalculated so the file opens everywhere."
+    },
+    {
+      "title": "Every format in one place",
+      "text": "FIT, GPX, TCX, CSV and JSON, in both directions where it makes sense. Sensor channels such as heart rate, cadence and power survive the conversion."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it really free?",
+      "a": "Yes. Every tool on this site is free, with no account, no email address and no file size cap. The tools run in your browser, so they cost us almost nothing to offer."
+    },
+    {
+      "q": "What happens to my file?",
+      "a": "Nothing. It is opened from your disk by the page you are looking at, processed in memory, and the result is written back to your disk. No copy is sent to a server, and nothing is logged about your activity."
+    },
+    {
+      "q": "Which devices do these files come from?",
+      "a": "Any device that writes FIT, GPX or TCX: Garmin, Wahoo, Coros, Suunto, Polar, Hammerhead, Bryton, iGPSPORT, Zwift and most bike computers and fitness apps."
+    },
+    {
+      "q": "Can I use these tools on a phone?",
+      "a": "Yes. Everything runs in the browser, so a modern phone works. A desktop is more comfortable for large files and for the tools with a chart."
+    },
+    {
+      "q": "Do you have an API?",
+      "a": "Not yet. The tools are designed to be usable by hand, and the conversion code is plain JavaScript you can read in your browser."
+    }
+  ]
+}

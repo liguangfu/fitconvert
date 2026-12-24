@@ -1,0 +1,21 @@
+<div class="workbench" data-tool="repair">
+  <div class="workbench-head">
+    <h2>Drop the damaged file</h2>
+    <span class="badge badge-accent">Runs in your browser</span>
+  </div>
+  <div class="workbench-body">
+    {% set title = "Drop the damaged FIT file here, or click to browse" %}
+    {% set hint = "FIT files only — read locally, never uploaded" %}
+    {% set accept = ".fit" %}
+    {% set multiple = false %}
+    {% include "partials/dropzone.html" %}
+
+    <div id="summary" hidden></div>
+    <div id="result"></div>
+  </div>
+  <div class="workbench-foot">
+    <button class="btn btn-primary" id="run" type="button" disabled>Repair and download</button>
+    <button class="btn btn-ghost" id="reset" type="button" disabled>Start over</button>
+    <span class="muted small" id="status"></span>
+  </div>
+</div>

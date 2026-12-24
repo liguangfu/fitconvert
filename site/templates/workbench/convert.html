@@ -1,0 +1,36 @@
+<div class="workbench" data-tool="convert" data-from="{{ wb.from }}" data-to="{{ wb.to }}">
+  <div class="workbench-head">
+    <h2>{% if wb.to %}Convert {{ wb.fromName }} to {{ wb.toName }}{% else %}Choose a file to convert{% endif %}</h2>
+    <span class="badge badge-accent">Runs in your browser</span>
+  </div>
+  <div class="workbench-body">
+    {% set title = "Drop a file here, or click to browse" %}
+    {% set hint = "FIT, GPX or TCX — processed in your browser, never uploaded" %}
+    {% set accept = ".fit,.gpx,.tcx" %}
+    {% set multiple = true %}
+    {% include "partials/dropzone.html" %}
+
+    <div id="summary" hidden></div>
+
+    <div id="options" hidden>
+      <div class="field">
+        <label for="target-format">Output format</label>
+        <select id="target-format"></select>
+        <p class="hint">Only the formats that make sense for your source file are offered.</p>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" id="minimal">
+        <span>Write a minimal file
+          <span class="desc">Position and time only, without the heart rate, cadence and power extensions. Use this if a platform rejects files with extensions.</span>
+        </span>
+      </label>
+    </div>
+
+    <div id="result"></div>
+  </div>
+  <div class="workbench-foot">
+    <button class="btn btn-primary" id="run" type="button" disabled>Convert and download</button>
+    <button class="btn btn-ghost" id="reset" type="button" disabled>Start over</button>
+    <span class="muted small" id="status"></span>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="workbench" data-tool="field-stripper">
+  <div class="workbench-head">
+    <h2>Load the activity you want to clean</h2>
+    <span class="badge badge-accent">Runs in your browser</span>
+  </div>
+  <div class="workbench-body">
+    {% set title = "Drop a FIT file here, or click to browse" %}
+    {% set hint = "FIT files only — read locally, never uploaded" %}
+    {% set accept = ".fit" %}
+    {% set multiple = false %}
+    {% include "partials/dropzone.html" %}
+
+    <div id="summary" hidden></div>
+
+    <div id="options" hidden>
+      <fieldset class="field">
+        <legend class="label">What should be removed?</legend>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="gps">
+          <span>GPS position
+            <span class="desc">Latitude and longitude in every record. Without this the route cannot be traced.</span>
+          </span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="hr">
+          <span>Heart rate
+            <span class="desc">Heart rate values and the average and maximum heart rate totals.</span>
+          </span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="power">
+          <span>Power
+            <span class="desc">Power values and the average and maximum power totals.</span>
+          </span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="cadence">
+          <span>Cadence</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="altitude">
+          <span>Altitude
+            <span class="desc">The elevation profile, which can also reveal where an activity took place.</span>
+          </span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="speed">
+          <span>Speed</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="distance">
+          <span>Distance
+            <span class="desc">Rarely needed. Removes the recorded distance and the session total.</span>
+          </span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" data-strip="temperature">
+          <span>Temperature</span>
+        </label>
+        <p class="hint">Channels the file does not contain are greyed out.</p>
+      </fieldset>
+    </div>
+
+    <div id="result"></div>
+  </div>
+  <div class="workbench-foot">
+    <button class="btn btn-primary" id="run" type="button" disabled>Remove and download</button>
+    <button class="btn btn-ghost" id="reset" type="button" disabled>Start over</button>
+    <span class="muted small" id="status"></span>
+  </div>
+</div>

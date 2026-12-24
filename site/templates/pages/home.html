@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="home-hero">
+  <div class="container">
+    <h1>{{ home.heroTitle }}</h1>
+    <p class="lede">{{ home.heroLede }}</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-primary" href="{{ home.primaryCta.href | safe }}">{{ home.primaryCta.label }}</a>
+      <a class="btn" href="{{ home.secondaryCta.href | safe }}">{{ home.secondaryCta.label }}</a>
+    </div>
+    <ul class="trust-row">
+      {% for item in home.trust %}
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        {{ item }}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% for category in categories %}
+    <div class="section-head">
+      <h2>{{ category.name }}</h2>
+      <p>{{ category.blurb }}</p>
+    </div>
+    <div class="grid mb-2">
+      {% for tool in category.tools %}
+      <a class="card card-link{% if category.tools | length == 1 %} card-wide{% endif %}" href="{{ tool.path | safe }}">
+        <div>
+          <h3>{{ tool.h1 }}</h3>
+          <p>{{ tool.lede }}</p>
+        </div>
+        <div class="card-foot"><span class="badge badge-accent">{{ tool.badge }}</span></div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Every conversion in one place</h2>
+      <p>Pick the pair you need. Each page opens the converter with the formats already chosen.</p>
+    </div>
+    <div class="grid">
+      {% for pair in convertPairs %}
+      <a class="card card-link" href="/convert/{{ pair.slug | safe }}/">
+        <h3>{{ pair.fromName }} to {{ pair.toName }}</h3>
+        <p>{{ pair.blurb }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Why these tools work the way they do</h2>
+    <div class="grid">
+      {% for feature in home.features %}
+      <div class="card">
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Common questions</h2>
+    {% include "partials/faq.html" %}
+  </div>
+</section>
+{% endblock %}

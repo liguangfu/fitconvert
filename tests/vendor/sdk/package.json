@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Garmin FIT SDK sources used only as a test oracle. FIT Protocol License."
+}

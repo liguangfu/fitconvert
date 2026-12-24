@@ -1,0 +1,594 @@
+[
+  {
+    "slug": "convert",
+    "path": "/convert/",
+    "category": "convert",
+    "badge": "Free",
+    "title": "Activity File Converter — FIT, GPX, TCX, CSV and JSON",
+    "description": "Convert between FIT, GPX, TCX, CSV and JSON in your browser. No upload, no account, no file size limit. Works with Garmin, Strava, Wahoo and Coros files.",
+    "h1": "Convert your activity files",
+    "lede": "Drop a FIT, GPX or TCX file and choose the format you need. The conversion runs entirely in your browser, so your activity never leaves your device.",
+    "workbench": "convert",
+    "scripts": [
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "tools/common.js",
+      "tools/converter.js"
+    ],
+    "steps": [
+      {
+        "title": "Drop your file",
+        "text": "Drag a FIT, GPX or TCX file onto the box, or click to browse. Several files at once is fine."
+      },
+      {
+        "title": "Pick the output format",
+        "text": "Choose GPX, TCX, CSV, JSON or FIT. Formats that do not make sense for your source file are hidden."
+      },
+      {
+        "title": "Download the result",
+        "text": "The converted file downloads straight to your computer. Nothing was sent anywhere in between."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are my files uploaded to a server?",
+        "a": "No. The file is read from your disk, parsed by JavaScript running in this page, and written back to your disk. You can disconnect from the network after loading the page and it still works."
+      },
+      {
+        "q": "Which formats can be converted to which?",
+        "a": "FIT converts to GPX, TCX, CSV and JSON. GPX and TCX convert to FIT, to each other, and to CSV or JSON. GPX and TCX cannot become FIT without losing the lap structure, so laps are rebuilt as a single lap."
+      },
+      {
+        "q": "Will the converted file keep my heart rate and power?",
+        "a": "Yes. GPX and TCX both carry heart rate, cadence and power in their extension blocks, and this converter writes them. Untick the extension option if you need a minimal file for a platform that rejects extensions."
+      },
+      {
+        "q": "Is there a file size limit?",
+        "a": "No. The limit is your browser's memory, which is far larger than any activity file. A ten hour ride is a few megabytes."
+      },
+      {
+        "q": "Why does Strava reject my converted file?",
+        "a": "Usually because the original file was already damaged, or because the platform wants a manufacturer it recognises. Run the file through the repair tool first, then convert it."
+      }
+    ],
+    "related": [
+      "viewer",
+      "repair-fit",
+      "trim"
+    ]
+  },
+  {
+    "slug": "repair-fit",
+    "path": "/tools/repair-fit/",
+    "category": "fix",
+    "badge": "Free",
+    "title": "Repair a Corrupted FIT File — Recover Your Activity",
+    "description": "Fix a FIT file that Garmin Connect, Strava or TrainingPeaks will not accept. Recovers truncated recordings, rebuilds the checksum and hands back a clean file in your browser.",
+    "h1": "Repair a corrupted FIT file",
+    "lede": "If a watch died mid-ride or an upload was cut short, the file is often still readable. This tool salvages every record that survived and rebuilds a valid file around it.",
+    "workbench": "repair",
+    "scripts": [
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "tools/common.js",
+      "tools/repair.js"
+    ],
+    "steps": [
+      {
+        "title": "Drop the damaged file",
+        "text": "The tool reads the header, the message definitions and as many records as it can find."
+      },
+      {
+        "title": "Read the diagnosis",
+        "text": "You see exactly what is wrong: a truncated body, a stale checksum, trailing garbage or a missing identification message."
+      },
+      {
+        "title": "Download the rebuilt file",
+        "text": "The header and checksum are recalculated around the recovered records, and the file is saved to your computer."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What kinds of damage can this fix?",
+        "a": "Truncated files where the recording stopped early, files with a wrong or missing checksum, files with bytes appended after the end, and files whose header checksum is stale. It also adds a file identification message when one is missing, because most platforms refuse a file without it."
+      },
+      {
+        "q": "What cannot be fixed?",
+        "a": "Data that was never written. If the watch stopped recording, the missing minutes are gone and no tool can invent them. The report tells you how many bytes are missing."
+      },
+      {
+        "q": "Why does Garmin Connect say my file is invalid?",
+        "a": "Almost always the checksum. A FIT file ends with a checksum over everything before it, and if the file was copied badly or edited by another program the checksum no longer matches. Rebuilding it fixes the upload."
+      },
+      {
+        "q": "Is the repair done on your servers?",
+        "a": "No. The file is opened in your browser and never transmitted. A damaged activity can contain your home address, so it stays on your machine."
+      },
+      {
+        "q": "Will repairing change my data?",
+        "a": "The records that were recovered are written back byte for byte. Only the framing changes: the declared data size, the header checksum and the closing checksum."
+      }
+    ],
+    "related": [
+      "convert",
+      "time-adjuster",
+      "viewer"
+    ]
+  },
+  {
+    "slug": "time-adjuster",
+    "path": "/tools/time-adjuster/",
+    "category": "edit",
+    "badge": "Free",
+    "title": "Change the Date and Time of a FIT File — Timezone Fix",
+    "description": "Fix a wrong timezone or a clock that drifted. Shift every timestamp in a FIT activity file by an exact offset, or set a new start time, in your browser.",
+    "h1": "Adjust the date and time of an activity",
+    "lede": "Recorded in the wrong timezone, or with a watch whose clock had drifted? Move every timestamp in the file by an exact offset and download the corrected activity.",
+    "workbench": "time-adjuster",
+    "scripts": [
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "profile-data.js",
+      "tools/common.js",
+      "tools/time-adjuster.js"
+    ],
+    "steps": [
+      {
+        "title": "Load the activity",
+        "text": "The current start time is read from the file and shown in the form."
+      },
+      {
+        "title": "Choose how to move it",
+        "text": "Pick a new start time and everything shifts to match, or enter an offset such as minus one hour for a timezone mistake."
+      },
+      {
+        "title": "Download the corrected file",
+        "text": "Record timestamps, lap and session start times and the file creation time all move together."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does this change the duration of my activity?",
+        "a": "No. Every timestamp moves by the same amount, so the elapsed time, the laps and the recorded data stay identical. Only the wall clock time changes."
+      },
+      {
+        "q": "How do I fix a timezone mistake?",
+        "a": "Use the offset option. If your watch recorded in UTC while you were on holiday one hour ahead, enter minus one hour. The activity then appears at the local time you actually rode."
+      },
+      {
+        "q": "Which fields are adjusted?",
+        "a": "Every field the FIT profile defines as a date and time: the record timestamps, the session and lap start times, the file creation time, event start timestamps and the activity local timestamp."
+      },
+      {
+        "q": "Can I move an activity to a different day?",
+        "a": "Yes. Set the new start time and the whole activity moves, including the date. Activities that cross midnight keep their internal order."
+      },
+      {
+        "q": "Will Strava accept the edited file?",
+        "a": "Yes. The file structure and checksum are rebuilt, so it is a normal FIT file again. Note that Strava will not let you upload an activity that overlaps one you already have."
+      }
+    ],
+    "related": [
+      "sport-changer",
+      "repair-fit",
+      "trim"
+    ]
+  },
+  {
+    "slug": "sport-changer",
+    "path": "/tools/sport-changer/",
+    "category": "edit",
+    "badge": "Free",
+    "title": "Change the Sport or Device in a FIT File",
+    "description": "Relabel an indoor ride as a run, or swap the device that recorded an activity. Edit the sport, sub-sport, manufacturer and device name of a FIT file in your browser.",
+    "h1": "Change the sport or device of an activity",
+    "lede": "Recorded a trainer ride as an outdoor ride, or want to hide which device you use? Set the sport, the sub-sport and the recorded device, then download the relabelled file.",
+    "workbench": "sport-changer",
+    "scripts": [
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "tools/common.js",
+      "tools/sport-changer.js"
+    ],
+    "steps": [
+      {
+        "title": "Load the activity",
+        "text": "The form is filled in with the sport, sub-sport and device currently stored in the file."
+      },
+      {
+        "title": "Choose the new values",
+        "text": "Pick a sport and sub-sport, and optionally a manufacturer and device name. Leave the device box ticked to keep it unchanged."
+      },
+      {
+        "title": "Download the relabelled file",
+        "text": "Sessions and laps are updated together, so the activity reads consistently in every platform."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does changing the sport change my data?",
+        "a": "No. Only the labels change. The recorded positions, heart rate, power and timestamps are untouched."
+      },
+      {
+        "q": "What is the difference between sport and sub-sport?",
+        "a": "Sport is the broad category, such as cycling or running. Sub-sport narrows it, for example indoor cycling, road, trail or treadmill. Platforms use both to decide how to display and categorise the activity."
+      },
+      {
+        "q": "Why would I change the device?",
+        "a": "Some platforms group activities by device, and some training apps only accept files from manufacturers they recognise. Changing the manufacturer can make an app accept a file it would otherwise reject."
+      },
+      {
+        "q": "Can I remove the device information instead?",
+        "a": "Use the field stripper for that. It removes the fields you choose, including the device identification, without leaving an inconsistent file behind."
+      },
+      {
+        "q": "Will the file still open in Garmin Connect?",
+        "a": "Yes. The sport and device values are ordinary FIT fields, and the file is rebuilt with a correct checksum."
+      }
+    ],
+    "related": [
+      "time-adjuster",
+      "field-stripper",
+      "viewer"
+    ]
+  },
+  {
+    "slug": "field-stripper",
+    "path": "/tools/field-stripper/",
+    "category": "edit",
+    "badge": "Free",
+    "title": "Remove GPS, Heart Rate and Power from a FIT File",
+    "description": "Strip sensitive data from an activity before sharing it. Remove the route, heart rate, power, cadence, altitude or speed from a FIT file, entirely in your browser.",
+    "h1": "Remove fields from an activity",
+    "lede": "Sharing a ride publicly but not the route to your home? Remove the channels you do not want to publish. The file stays valid and still opens everywhere.",
+    "workbench": "field-stripper",
+    "scripts": [
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "tools/common.js",
+      "tools/field-stripper.js"
+    ],
+    "steps": [
+      {
+        "title": "Load the activity",
+        "text": "Only the channels the file actually contains are offered, so you cannot remove something that is not there."
+      },
+      {
+        "title": "Tick what to remove",
+        "text": "GPS position, heart rate, power, cadence, altitude, speed, distance or temperature. Choose as many as you like."
+      },
+      {
+        "title": "Download the cleaned file",
+        "text": "The chosen fields are deleted from every record, lap and session, and the file is rebuilt with a valid checksum."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is removing GPS enough to make an activity anonymous?",
+        "a": "It removes the route, which is the part that identifies where you live and work. Other fields can still be identifying: the exact start time, the distance and the altitude profile can all hint at a location. Remove those too if it matters."
+      },
+      {
+        "q": "Does the file stay valid?",
+        "a": "Yes. The fields are removed from the message definitions as well as from the data, and the checksum is recalculated, so platforms open the file normally."
+      },
+      {
+        "q": "What happens to the lap and session totals?",
+        "a": "The matching summary fields are removed as well, so a file stripped of heart rate no longer claims an average heart rate. Leaving them in would make the file inconsistent."
+      },
+      {
+        "q": "Can I undo this?",
+        "a": "Not from the result. Keep your original file and strip a copy."
+      },
+      {
+        "q": "Why is distance offered?",
+        "a": "Some people want to publish a file for a route challenge without the recorded distance, or to stop a platform from computing a speed. It is rarely needed, but it is there."
+      }
+    ],
+    "related": [
+      "sport-changer",
+      "trim",
+      "convert"
+    ]
+  },
+  {
+    "slug": "trim",
+    "path": "/tools/trim/",
+    "category": "edit",
+    "badge": "Free",
+    "title": "Trim a FIT Activity — Cut the Start or End",
+    "description": "Crop a warm-up, a cooldown or a forgotten stop out of a recording. Drag across the chart to choose what to keep and download the trimmed FIT file.",
+    "h1": "Trim an activity",
+    "lede": "Forgot to stop the watch between two rides, or recorded a warm-up you do not want in the file? Choose the part to keep and the rest is cut away.",
+    "workbench": "trim",
+    "scripts": [
+      "config.js",
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "charts.js",
+      "map.js",
+      "tools/common.js",
+      "tools/trim.js"
+    ],
+    "steps": [
+      {
+        "title": "Load the activity",
+        "text": "The altitude and speed are charted over time, and the route is drawn on a map."
+      },
+      {
+        "title": "Select the range to keep",
+        "text": "Drag across the chart, or type the start and end in seconds. The preview shows the new duration and distance."
+      },
+      {
+        "title": "Download the trimmed file",
+        "text": "Records outside the range are dropped, laps that fall outside are removed, and the session and lap totals are recalculated."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are the totals recalculated?",
+        "a": "Yes. Duration, distance, average and maximum speed, average and maximum heart rate, cadence, power and the elevation gain are all recomputed from the records that remain, for the session and for every lap."
+      },
+      {
+        "q": "What happens to laps that are partly cut?",
+        "a": "A lap that overlaps the kept range stays, with its totals recalculated from the records inside the range. A lap that falls entirely outside is removed."
+      },
+      {
+        "q": "Can I trim the middle of an activity?",
+        "a": "This tool keeps one continuous range, so it trims the start and the end. To cut a section out of the middle, trim to the end of the first part, then merge that with the second part."
+      },
+      {
+        "q": "Does trimming change the file's start time?",
+        "a": "No. The activity keeps its original date and start time; only the records before your chosen start are removed."
+      },
+      {
+        "q": "Will the trimmed file upload to Strava?",
+        "a": "Yes, as long as it does not overlap an activity you already uploaded. The file is rebuilt with a correct checksum."
+      }
+    ],
+    "related": [
+      "merge",
+      "field-stripper",
+      "viewer"
+    ]
+  },
+  {
+    "slug": "merge",
+    "path": "/tools/merge/",
+    "category": "edit",
+    "badge": "Free",
+    "title": "Merge FIT Files Into One Activity",
+    "description": "Join several recordings into a single activity. Ideal when a ride was split across two files because the watch restarted or the memory filled up.",
+    "h1": "Merge activity files",
+    "lede": "Recording split into separate files? Add them all, and they are joined in chronological order into one continuous activity with a single session.",
+    "workbench": "merge",
+    "scripts": [
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "tools/common.js",
+      "tools/merge.js"
+    ],
+    "steps": [
+      {
+        "title": "Add every file",
+        "text": "Drop two or more FIT files. They are sorted by their start time, so the order you add them in does not matter."
+      },
+      {
+        "title": "Check the list",
+        "text": "Each file shows how many data records it contains. Files without timestamps cannot be merged."
+      },
+      {
+        "title": "Download the merged activity",
+        "text": "Timestamps of later files are shifted so each one starts one second after the previous one ends, and the session totals are recalculated."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What if the files overlap in time?",
+        "a": "They are still merged. Each later file is shifted so that it begins one second after the previous file ends, which keeps the result a single continuous timeline."
+      },
+      {
+        "q": "Are the laps kept?",
+        "a": "Yes. Every lap from every file is carried over, sorted by start time, and its totals are recalculated from the merged data."
+      },
+      {
+        "q": "Which device does the merged file report?",
+        "a": "The first file's device, sport and settings are used for the whole activity. Change them afterwards with the sport and device tool if you need to."
+      },
+      {
+        "q": "Can I merge GPX or TCX files?",
+        "a": "Not here. Convert them to FIT first, then merge the results."
+      },
+      {
+        "q": "Is there a limit on the number of files?",
+        "a": "No fixed limit. Merging happens in your browser, so the practical limit is memory, which is far above what a handful of activity files needs."
+      }
+    ],
+    "related": [
+      "trim",
+      "convert",
+      "repair-fit"
+    ]
+  },
+  {
+    "slug": "viewer",
+    "path": "/tools/viewer/",
+    "category": "analyse",
+    "badge": "Free",
+    "title": "FIT File Viewer — Map, Charts and Laps in Your Browser",
+    "description": "Open a FIT, GPX or TCX file without uploading it anywhere. See the route on a map, the altitude, heart rate, power and speed charts, the laps and the raw message layout.",
+    "h1": "View an activity file",
+    "lede": "Check what is inside a recording before you upload it anywhere. The route, the sensor channels, the laps and the message layout are all shown locally.",
+    "workbench": "viewer",
+    "scripts": [
+      "config.js",
+      "fit.js",
+      "formats.js",
+      "ui.js",
+      "charts.js",
+      "map.js",
+      "profile-data.js",
+      "tools/common.js",
+      "tools/viewer.js"
+    ],
+    "steps": [
+      {
+        "title": "Drop the file",
+        "text": "FIT, GPX and TCX are all supported. Nothing is uploaded, so files with a private route are safe to open."
+      },
+      {
+        "title": "Read the summary",
+        "text": "Start time, duration, distance, laps, average heart rate and power, and which sensor channels the file contains."
+      },
+      {
+        "title": "Explore the detail",
+        "text": "The route is drawn on a map, each sensor channel is charted over time, and the laps and message counts are listed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does viewing a file upload it?",
+        "a": "No. This is the point of the tool: you can inspect an activity, including its route, without sending it to Garmin Connect, Strava or anyone else."
+      },
+      {
+        "q": "Why is my map just an outline?",
+        "a": "The street map needs a Tencent Maps key, which this site only loads when one is configured. Without it you still get the track shape, the start and finish points and the scale, drawn locally."
+      },
+      {
+        "q": "What does the message table show?",
+        "a": "Every FIT message type in the file, how many times it occurs and how many fields it carries. It is the quickest way to see whether a file has laps, events or developer data."
+      },
+      {
+        "q": "Can I export what I see?",
+        "a": "Yes. Use the export box to save the activity as GPX, TCX, CSV or JSON."
+      },
+      {
+        "q": "Why are some charts missing?",
+        "a": "Only the channels the file actually contains are charted. A file recorded without a heart rate strap has no heart rate chart, and an indoor ride has no map."
+      }
+    ],
+    "related": [
+      "convert",
+      "trim",
+      "repair-fit"
+    ]
+  },
+  {
+    "slug": "pace-calculator",
+    "path": "/tools/pace-calculator/",
+    "category": "calculate",
+    "badge": "Free",
+    "title": "Pace Calculator — Pace, Time and Distance, Plus Race Projections",
+    "description": "Work out your pace from a distance and a time, or the finish time you need for a target pace. Includes projected race times for 5K to 50K.",
+    "h1": "Pace calculator",
+    "lede": "Enter any two of distance, time and pace and the third is filled in. The same numbers also give you projected finish times for every common race distance.",
+    "workbench": "pace-calculator",
+    "scripts": [
+      "ui.js",
+      "tools/pace-calculator.js"
+    ],
+    "steps": [
+      {
+        "title": "Choose what to solve",
+        "text": "Pick pace, finish time or distance, then fill in the other two values."
+      },
+      {
+        "title": "Use a preset if you like",
+        "text": "The distance buttons fill in 5K, 10K, half marathon, marathon, 50K and 100K in one click."
+      },
+      {
+        "title": "Read the projections",
+        "text": "Equivalent finish times for other distances are calculated from your performance, using the standard endurance formula."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How are the race projections calculated?",
+        "a": "With Riegel's formula, which raises the distance ratio to a power of 1.06. It assumes you are equally well trained for every distance, so treat marathon and 50K projections as an estimate rather than a promise."
+      },
+      {
+        "q": "Can I work in miles?",
+        "a": "Yes. Switch the unit and every value converts, including the pace and the projections."
+      },
+      {
+        "q": "How do I enter a pace?",
+        "a": "As minutes and seconds per kilometre or per mile, for example 4:30. A decimal such as 4.5 is also accepted and treated as four and a half minutes."
+      },
+      {
+        "q": "Does this account for hills?",
+        "a": "No. Use the grade adjusted pace calculator for a course with climbing, which adjusts the pace for the gradient of each section."
+      },
+      {
+        "q": "Do I need to upload anything?",
+        "a": "No. This calculator is pure arithmetic in your browser."
+      }
+    ],
+    "related": [
+      "grade-pace",
+      "viewer",
+      "convert"
+    ]
+  },
+  {
+    "slug": "grade-pace",
+    "path": "/tools/grade-pace/",
+    "category": "calculate",
+    "badge": "Free",
+    "title": "Grade Adjusted Pace Calculator — Hills, Climb and Course Time",
+    "description": "Turn a flat pace into realistic paces for a hilly course. Enter each leg's distance and gradient and get the adjusted pace, the leg time and the flat equivalent distance.",
+    "h1": "Grade adjusted pace",
+    "lede": "A flat pace is not what you will run on a hilly course. Break the course into legs, give each one a gradient, and see the pace and time you can expect.",
+    "workbench": "grade-pace",
+    "scripts": [
+      "ui.js",
+      "tools/grade-pace.js"
+    ],
+    "steps": [
+      {
+        "title": "Enter your flat pace",
+        "text": "This is the pace you can hold on flat ground, in minutes per kilometre."
+      },
+      {
+        "title": "Describe the course",
+        "text": "Add one row per leg with its distance and average gradient, or fill in the course distance and total climb and let the tool work out the average gradient."
+      },
+      {
+        "title": "Read the adjusted result",
+        "text": "Each leg gets its own pace and time, and the summary shows the course time, the average pace and how much the hills cost you."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Where does the adjustment come from?",
+        "a": "From the Minetti model of the metabolic cost of running, which gives the energy cost of a gradient relative to flat ground. The pace of each leg is scaled by that ratio, so a climb slows you down and a descent speeds you up, but never beyond what the model allows."
+      },
+      {
+        "q": "Why is a descent not much faster?",
+        "a": "Because running downhill is not free. The model peaks around a gentle descent and then gets more expensive again on steep descents, which matches what runners experience."
+      },
+      {
+        "q": "Does this work for cycling?",
+        "a": "No. The cost curve is measured for running. For cycling the relationship between gradient and speed is dominated by power, gravity and air resistance, which needs a different model."
+      },
+      {
+        "q": "How many legs should I use?",
+        "a": "Enough that each leg has a roughly constant gradient. A rolling course with one climb and one descent needs three legs: flat, up, down."
+      },
+      {
+        "q": "Can I use a GPX file instead?",
+        "a": "Not in this calculator. Open the file in the activity viewer to read the altitude profile, then enter the legs here."
+      }
+    ],
+    "related": [
+      "pace-calculator",
+      "viewer",
+      "convert"
+    ]
+  }
+]

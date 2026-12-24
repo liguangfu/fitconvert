@@ -1,0 +1,87 @@
+{
+  "name": "SportFitFile",
+  "domain": "sportfitfile.com",
+  "baseUrl": "https://sportfitfile.com",
+  "tagline": "Convert, repair and edit your activity files",
+  "description": "Free browser-based tools for FIT, GPX and TCX activity files. Convert between formats, repair corrupted recordings, trim and edit activities. Your files never leave your device.",
+  "locale": "en",
+  "themeColor": "#fafaf8",
+  "nav": [
+    { "label": "Convert", "href": "/convert/" },
+    { "label": "Repair", "href": "/tools/repair-fit/" },
+    { "label": "Edit", "href": "/tools/#edit" },
+    { "label": "View", "href": "/tools/viewer/" },
+    { "label": "Calculators", "href": "/tools/pace-calculator/" },
+    { "label": "All tools", "href": "/tools/" }
+  ],
+  "categories": [
+    {
+      "id": "convert",
+      "name": "Convert",
+      "blurb": "Move an activity between FIT, GPX, TCX, CSV and JSON."
+    },
+    {
+      "id": "fix",
+      "name": "Repair",
+      "blurb": "Recover recordings that will not open or upload."
+    },
+    {
+      "id": "edit",
+      "name": "Edit",
+      "blurb": "Change the time, sport, device or content of a recording."
+    },
+    {
+      "id": "analyse",
+      "name": "Analyse",
+      "blurb": "Look at the route, the sensor channels and the file itself."
+    },
+    {
+      "id": "calculate",
+      "name": "Calculate",
+      "blurb": "Pace, splits and grade adjusted times, no file needed."
+    }
+  ],
+  "footer": {
+    "columns": [
+      {
+        "title": "Convert",
+        "links": [
+          { "label": "FIT to GPX", "href": "/convert/fit-to-gpx/" },
+          { "label": "FIT to TCX", "href": "/convert/fit-to-tcx/" },
+          { "label": "GPX to FIT", "href": "/convert/gpx-to-fit/" },
+          { "label": "TCX to FIT", "href": "/convert/tcx-to-fit/" },
+          { "label": "All conversions", "href": "/convert/" }
+        ]
+      },
+      {
+        "title": "Repair and edit",
+        "links": [
+          { "label": "Repair a FIT file", "href": "/tools/repair-fit/" },
+          { "label": "Adjust date and time", "href": "/tools/time-adjuster/" },
+          { "label": "Change sport or device", "href": "/tools/sport-changer/" },
+          { "label": "Remove fields", "href": "/tools/field-stripper/" },
+          { "label": "Trim an activity", "href": "/tools/trim/" },
+          { "label": "Merge files", "href": "/tools/merge/" }
+        ]
+      },
+      {
+        "title": "Analyse and plan",
+        "links": [
+          { "label": "Activity viewer", "href": "/tools/viewer/" },
+          { "label": "Pace calculator", "href": "/tools/pace-calculator/" },
+          { "label": "Grade adjusted pace", "href": "/tools/grade-pace/" },
+          { "label": "Marathon pace charts", "href": "/pace/" }
+        ]
+      },
+      {
+        "title": "About",
+        "links": [
+          { "label": "How it works", "href": "/about/" },
+          { "label": "Privacy", "href": "/privacy/" },
+          { "label": "All tools", "href": "/tools/" }
+        ]
+      }
+    ],
+    "note": "Every file you open here is parsed inside your browser. Nothing is uploaded, stored or logged."
+  }
+}

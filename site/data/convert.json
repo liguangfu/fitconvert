@@ -1,0 +1,187 @@
+{
+  "formats": {
+    "fit": { "name": "FIT", "long": "Garmin FIT" },
+    "gpx": { "name": "GPX", "long": "GPX" },
+    "tcx": { "name": "TCX", "long": "Garmin TCX" },
+    "csv": { "name": "CSV", "long": "CSV" },
+    "json": { "name": "JSON", "long": "JSON" }
+  },
+  "pairs": [
+    {
+      "from": "fit",
+      "to": "gpx",
+      "title": "FIT to GPX Converter — Free, No Upload, No Sign Up",
+      "description": "Convert a Garmin FIT file to GPX in your browser. Keeps the route, altitude, heart rate, cadence and power. Nothing is uploaded and there is no file size limit.",
+      "h1": "Convert FIT to GPX",
+      "lede": "Turn a Garmin FIT activity into a GPX file that any mapping tool, route planner or platform will open. The conversion happens in your browser, so your activity is never uploaded.",
+      "faq": [
+        {
+          "q": "Will the GPX keep my heart rate and power?",
+          "a": "Yes. They are written into the Garmin track point extension block, which Strava, Garmin Connect, TrainingPeaks and most mapping tools read. Untick the extension option if a platform rejects files with extensions."
+        },
+        {
+          "q": "Do I lose the laps when converting to GPX?",
+          "a": "GPX has no lap structure, so the laps are not carried over. The track itself, including every recorded point, is preserved. Convert to TCX instead if you need the laps."
+        },
+        {
+          "q": "Why is my FIT file not converting?",
+          "a": "The file is probably damaged. Open it in the repair tool first, then convert the repaired copy."
+        }
+      ]
+    },
+    {
+      "from": "fit",
+      "to": "tcx",
+      "title": "FIT to TCX Converter — Keep Your Laps and Sensor Data",
+      "description": "Convert a Garmin FIT file to TCX in your browser. Keeps the route, laps, heart rate, cadence and power. No upload, no account, no file size limit.",
+      "h1": "Convert FIT to TCX",
+      "lede": "TCX is the format TrainingPeaks and many coaching platforms prefer, and unlike GPX it keeps your laps. Convert a FIT activity to TCX without uploading it anywhere.",
+      "faq": [
+        {
+          "q": "What does TCX keep that GPX does not?",
+          "a": "Laps. TCX has a lap element with its own totals, so the lap structure of your activity survives the conversion. It also carries speed and power in its extension block."
+        },
+        {
+          "q": "Is the whole activity written as one lap?",
+          "a": "The converter writes a single lap covering the whole activity, because rebuilding the original lap boundaries would require re-deriving them from the records. The distance, duration and speed totals are correct."
+        },
+        {
+          "q": "Will TrainingPeaks accept the result?",
+          "a": "Yes. The file follows the Garmin TrainingCenterDatabase schema with the activity extension namespace for speed and power."
+        }
+      ]
+    },
+    {
+      "from": "fit",
+      "to": "csv",
+      "title": "FIT to CSV Converter — Open Your Activity in a Spreadsheet",
+      "description": "Convert a Garmin FIT file to CSV in your browser. One row per recorded point with time, position, altitude, distance, speed, heart rate, cadence and power.",
+      "h1": "Convert FIT to CSV",
+      "lede": "Get your activity into Excel, Google Sheets or a data tool. Every recorded point becomes one row, with the sensor channels as columns.",
+      "faq": [
+        {
+          "q": "What columns are in the file?",
+          "a": "Time, latitude, longitude, altitude in metres, distance in metres, speed in metres per second, heart rate, cadence, power and temperature. Columns the file does not contain are left empty."
+        },
+        {
+          "q": "How many rows will I get?",
+          "a": "One row per record message in the FIT file, which is usually one per second. A two hour ride is around seven thousand rows."
+        },
+        {
+          "q": "Are the timestamps in my local time?",
+          "a": "No, they are written in UTC in ISO 8601 format so that spreadsheets and scripts can parse them unambiguously."
+        }
+      ]
+    },
+    {
+      "from": "fit",
+      "to": "json",
+      "title": "FIT to JSON Converter — Read Your Activity as Data",
+      "description": "Convert a Garmin FIT file to JSON in your browser. Clean, documented field names with one object per recorded point. No upload, no account.",
+      "h1": "Convert FIT to JSON",
+      "lede": "Turn an activity into JSON you can load into a script, a notebook or a dashboard. Field names are readable and units are explicit.",
+      "faq": [
+        {
+          "q": "What does the JSON look like?",
+          "a": "An object with the activity name, sport, start time and point count, plus an array of points. Each point has time, lat, lon, altitude, distance, speed, heartRate, cadence, power and temperature."
+        },
+        {
+          "q": "Are the units documented?",
+          "a": "Yes. Altitude and distance are metres, speed is metres per second, heart rate is beats per minute, cadence is revolutions per minute and power is watts."
+        },
+        {
+          "q": "Is the raw FIT structure included?",
+          "a": "No, this is the decoded activity, not the message stream. Use the activity viewer if you want to see the message layout."
+        }
+      ]
+    },
+    {
+      "from": "gpx",
+      "to": "fit",
+      "title": "GPX to FIT Converter — Import a Route Into Garmin Tools",
+      "description": "Convert a GPX file to a Garmin FIT file in your browser. Keeps the route, altitude, heart rate, cadence and power, and rebuilds a valid activity file.",
+      "h1": "Convert GPX to FIT",
+      "lede": "Need a FIT file from a GPX track? The converter rebuilds a complete activity with a file header, records, a lap, a session and a valid checksum.",
+      "faq": [
+        {
+          "q": "Will the result open in Garmin Connect?",
+          "a": "Yes. The file is written with a proper file identification message, a session, a lap, start and stop events and a correct checksum, which is what platforms check."
+        },
+        {
+          "q": "What happens to the heart rate and power in my GPX?",
+          "a": "They are carried over. The converter reads the Garmin track point extension block, so heart rate, cadence, speed and power all end up in the FIT records."
+        },
+        {
+          "q": "What if my GPX has no timestamps?",
+          "a": "A route without times becomes a FIT file without record timestamps. Platforms will show it as a course rather than an activity."
+        }
+      ]
+    },
+    {
+      "from": "tcx",
+      "to": "fit",
+      "title": "TCX to FIT Converter — Free and Private",
+      "description": "Convert a Garmin TCX file to FIT in your browser. Keeps the route, altitude, heart rate, cadence and power, and writes a valid activity file.",
+      "h1": "Convert TCX to FIT",
+      "lede": "Turn a TCX activity into a FIT file. The converter reads the track points, including the speed and power extensions, and rebuilds a complete FIT activity.",
+      "faq": [
+        {
+          "q": "Are the laps preserved?",
+          "a": "The FIT file is written with a single lap covering the whole activity. The point data, including distance and sensor channels, is preserved exactly."
+        },
+        {
+          "q": "Why convert TCX to FIT at all?",
+          "a": "Some devices and training tools only accept FIT, and FIT carries more metadata than TCX. It is also the format most repair and editing tools expect."
+        },
+        {
+          "q": "Is the file uploaded anywhere?",
+          "a": "No. The conversion runs in your browser and the result is written straight back to your disk."
+        }
+      ]
+    },
+    {
+      "from": "gpx",
+      "to": "tcx",
+      "title": "GPX to TCX Converter — Add Laps and Speed to Your Track",
+      "description": "Convert GPX to TCX in your browser. Keeps the route, altitude, heart rate, cadence and power, and adds the lap and speed structure TCX supports.",
+      "h1": "Convert GPX to TCX",
+      "lede": "TCX can carry speed and a lap structure that GPX cannot. Convert a GPX track to TCX for platforms that prefer the Garmin format.",
+      "faq": [
+        {
+          "q": "What do I gain by converting to TCX?",
+          "a": "A lap element with totals, and speed and power in the extension block. Some coaching platforms import TCX more reliably than GPX."
+        },
+        {
+          "q": "Is anything lost?",
+          "a": "Waypoints are not written to TCX, because the format has no equivalent. The track itself is preserved."
+        },
+        {
+          "q": "Does the conversion need an account?",
+          "a": "No. There is no sign up, no email and no file size limit."
+        }
+      ]
+    },
+    {
+      "from": "tcx",
+      "to": "gpx",
+      "title": "TCX to GPX Converter — Open Your Activity in Any Map Tool",
+      "description": "Convert TCX to GPX in your browser. Keeps the route, altitude, heart rate, cadence and power, and produces a file every mapping tool understands.",
+      "h1": "Convert TCX to GPX",
+      "lede": "GPX is the most widely supported activity format. Convert a TCX file to GPX so that any mapping tool, route planner or platform can open it.",
+      "faq": [
+        {
+          "q": "Are the laps kept?",
+          "a": "No. GPX has no lap structure, so only the track is written. Convert to FIT instead if you need the laps."
+        },
+        {
+          "q": "Is heart rate preserved?",
+          "a": "Yes, in the Garmin track point extension block, along with cadence, speed and power."
+        },
+        {
+          "q": "Can I convert several files at once?",
+          "a": "Yes. Drop them all in and each one is converted and downloaded in turn."
+        }
+      ]
+    }
+  ]
+}

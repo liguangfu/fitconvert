@@ -1,0 +1,16 @@
+{% if relatedTools %}
+<section class="section">
+  <div class="section-head">
+    <h2>Related tools</h2>
+    <p>Everything below runs in your browser as well.</p>
+  </div>
+  <div class="grid">
+    {% for item in relatedTools %}
+    <a class="card card-link" href="{{ item.path | safe }}">
+      <h3>{{ item.h1 }}</h3>
+      <p>{{ item.lede }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

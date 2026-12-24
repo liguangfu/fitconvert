@@ -1,0 +1,23 @@
+# Cloudflare Workers Static Assets configuration for sportfitfile.com
+#
+# The site is fully static: `dist/` is the complete deployable artifact and
+# every tool runs in the visitor's browser. The Rust binary is a build-time
+# generator only and is not deployed.
+#
+# Deploy with:
+#   ./server/target/release/sportfitfile.exe gen
+#   npx wrangler deploy
+#
+# Reference: https://developers.cloudflare.com/workers/static-assets/
+
+name = "sportfitfile"
+compatibility_date = "2026-12-24"
+
+# Assets only — there is no Worker script, so no `main` and no `binding`.
+[assets]
+directory = "./dist"
+
+# Without this, unmatched paths return a bare 404 instead of dist/404.html.
+# Keep it explicit: Cloudflare does not infer it from the presence of the file
+# the way Pages does.
+not_found_handling = "404-page"

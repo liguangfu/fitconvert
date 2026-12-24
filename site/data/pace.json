@@ -1,0 +1,103 @@
+{
+  "races": [
+    {
+      "slug": "marathon",
+      "name": "marathon",
+      "title": "Marathon",
+      "meters": 42195,
+      "times": [
+        9000,
+        9900,
+        10800,
+        11700,
+        12600,
+        13500,
+        14400,
+        15300,
+        16200,
+        17100,
+        18000
+      ]
+    },
+    {
+      "slug": "half-marathon",
+      "name": "half marathon",
+      "title": "Half marathon",
+      "meters": 21097.5,
+      "times": [
+        4500,
+        5400,
+        6300,
+        7200,
+        8100,
+        9000
+      ]
+    },
+    {
+      "slug": "10k",
+      "name": "10K",
+      "title": "10K",
+      "meters": 10000,
+      "times": [
+        1800,
+        2100,
+        2400,
+        2700,
+        3000,
+        3300,
+        3600,
+        3900,
+        4200
+      ]
+    },
+    {
+      "slug": "5k",
+      "name": "5K",
+      "title": "5K",
+      "meters": 5000,
+      "times": [
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400
+      ]
+    },
+    {
+      "slug": "50k",
+      "name": "50K",
+      "title": "50K",
+      "meters": 50000,
+      "times": [
+        14400,
+        16200,
+        18000,
+        19800,
+        21600,
+        23400,
+        25200,
+        27000,
+        28800
+      ]
+    }
+  ],
+  "pageTitle": "{raceTitle} in {time} — Pace, Splits and Finish Time",
+  "pageDescription": "Running a {race} in {time}? That is a pace of {pace} per kilometre. See the split times for every kilometre, the equivalent race times and the pace you need to hold.",
+  "pageH1": "{raceTitle} in {time}",
+  "pageLede": "A {race} in {time} is {pace} per kilometre, or {paceMile} per mile. Below are the split times for every kilometre, the pace you need to hold and the equivalent finish times for other distances.",
+  "faq": [
+    {
+      "q": "What pace do I need for a {race} in {time}?",
+      "a": "You need to hold {pace} per kilometre, which is {paceMile} per mile, for the whole {distance}."
+    },
+    {
+      "q": "Is that pace realistic for me?",
+      "a": "Compare it with a recent race. The projections below show what the same fitness gives you at other distances, so you can see whether the goal is a stretch or a comfortable step."
+    },
+    {
+      "q": "Should I run the whole race at the same pace?",
+      "a": "Most runners do better starting a little slower than goal pace and finishing faster. On a hilly course, use the grade adjusted pace calculator to see what the climbs will cost you."
+    }
+  ]
+}

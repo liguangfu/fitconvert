@@ -1,0 +1,14 @@
+# Normalise to LF in the repository. Development happens on Windows but the
+# Cloudflare build image is Linux, where a CRLF in a shebang or a shell script
+# breaks execution outright.
+* text=auto eol=lf
+
+# Binary assets must never be line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.fit binary
+*.woff binary
+*.woff2 binary

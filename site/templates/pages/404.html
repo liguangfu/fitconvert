@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+  <div class="page-hero">
+    <h1>Page not found</h1>
+    <p>The page you asked for does not exist. It may have moved, or the link may have a typo in it.</p>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/">Go to the home page</a>
+    <a class="btn" href="/tools/">Browse all tools</a>
+  </div>
+
+  <section class="section">
+    <h2>Popular tools</h2>
+    <div class="grid">
+      {% for tool in popularTools %}
+      <a class="card card-link" href="{{ tool.path | safe }}">
+        <h3>{{ tool.h1 }}</h3>
+        <p>{{ tool.lede }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
