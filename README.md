@@ -8,18 +8,18 @@
 
 ## 功能概览
 
-| 类别 | 工具 | 路径 |
-| --- | --- | --- |
-| 转换 | FIT / GPX / TCX / CSV / JSON 互转 | `/convert/` |
-| 修复 | 修复损坏的 FIT 文件 | `/tools/repair-fit/` |
-| 编辑 | 修改日期时间（时区修正） | `/tools/time-adjuster/` |
-| 编辑 | 修改运动类型 / 设备 | `/tools/sport-changer/` |
-| 编辑 | 剥离字段（GPS、心率、功率） | `/tools/field-stripper/` |
-| 编辑 | 修剪活动首尾 | `/tools/trim/` |
-| 编辑 | 合并多个 FIT 文件 | `/tools/merge/` |
-| 分析 | 活动查看器（地图、图表、分圈） | `/tools/viewer/` |
-| 计算 | 配速计算器 | `/tools/pace-calculator/` |
-| 计算 | 坡度调整配速 | `/tools/grade-pace/` |
+| 类别 | 工具                              | 路径                        |
+| -- | ------------------------------- | ------------------------- |
+| 转换 | FIT / GPX / TCX / CSV / JSON 互转 | `/convert/`               |
+| 修复 | 修复损坏的 FIT 文件                    | `/tools/repair-fit/`      |
+| 编辑 | 修改日期时间（时区修正）                    | `/tools/time-adjuster/`   |
+| 编辑 | 修改运动类型 / 设备                     | `/tools/sport-changer/`   |
+| 编辑 | 剥离字段（GPS、心率、功率）                 | `/tools/field-stripper/`  |
+| 编辑 | 修剪活动首尾                          | `/tools/trim/`            |
+| 编辑 | 合并多个 FIT 文件                     | `/tools/merge/`           |
+| 分析 | 活动查看器（地图、图表、分圈）                 | `/tools/viewer/`          |
+| 计算 | 配速计算器                           | `/tools/pace-calculator/` |
+| 计算 | 坡度调整配速                          | `/tools/grade-pace/`      |
 
 构建产物共 **70 个页面**：首页 1、工具索引 1、工具页 9（转换器落在 `/convert/`）、转换枢纽 1、转换组合页 8、配速页 47（索引 1 + 距离页 5 + 目标时间页 41）、about、privacy、404。
 
@@ -27,16 +27,16 @@
 
 ## 技术栈
 
-| 层 | 选型 | 说明 |
-| --- | --- | --- |
-| 站点生成 | **Astro 7.5.3** | 静态预渲染，零前端框架、零运行时框架 JS |
-| 浏览器脚本 | **原生 JS（classic script + UMD）** | 挂全局命名空间（`Fit` / `Formats` / `UI` / `Charts`），按固定顺序 `defer` 加载 |
-| 构建期语言 | TypeScript（`astro/tsconfigs/strict`） | 只用于 `src/lib/`，不进浏览器 |
-| 内容校验 | Zod（`astro/zod`） | 校验 `src/data/*.json`，字段写错在构建期报错 |
-| FIT 编解码 | **自研**（`src/scripts/fit.js`） | 浏览器端读写 FIT；Garmin 官方 SDK 只作测试裁判，不随站点发布 |
-| 地图 | 腾讯地图 GL JS | 合规要求；无 key 时降级为 Canvas 自绘轨迹，工具仍可用 |
-| 部署 | **Cloudflare Workers Static Assets** | 产物即 `dist/`，无 Worker 脚本 |
-| 运行环境 | Node ≥ 22 | Workers Builds 镜像为 Ubuntu 24.04 + Node 24 |
+| 层       | 选型                                   | 说明                                                            |
+| ------- | ------------------------------------ | ------------------------------------------------------------- |
+| 站点生成    | **Astro 7.5.3**                      | 静态预渲染，零前端框架、零运行时框架 JS                                         |
+| 浏览器脚本   | **原生 JS（classic script + UMD）**      | 挂全局命名空间（`Fit` / `Formats` / `UI` / `Charts`），按固定顺序 `defer` 加载 |
+| 构建期语言   | TypeScript（`astro/tsconfigs/strict`） | 只用于 `src/lib/`，不进浏览器                                          |
+| 内容校验    | Zod（`astro/zod`）                     | 校验 `src/data/*.json`，字段写错在构建期报错                               |
+| FIT 编解码 | **自研**（`src/scripts/fit.js`）         | 浏览器端读写 FIT；Garmin 官方 SDK 只作测试裁判，不随站点发布                        |
+| 地图      | 腾讯地图 GL JS                           | 合规要求；无 key 时降级为 Canvas 自绘轨迹，工具仍可用                             |
+| 部署      | **Cloudflare Workers Static Assets** | 产物即 `dist/`，无 Worker 脚本                                       |
+| 运行环境    | Node ≥ 22                            | Workers Builds 镜像为 Ubuntu 24.04 + Node 24                     |
 
 ---
 
@@ -135,13 +135,11 @@ node scripts/gen-profile.mjs [profile.js 的路径或 URL]
 1. 推送代码到 GitHub 仓库（生产分支 `main`）。
 2. Cloudflare 控制台 → **Workers & Pages** → **Create** → **Workers** → **Import a repository**，选择该仓库。
 3. 构建配置：
-
-   | 项 | 值 |
-   | --- | --- |
-   | Production branch | `main` |
-   | Build command | `npm run build` |
-   | Build output directory | `dist` |
-
+   | 项                      | 值               |
+   | ---------------------- | --------------- |
+   | Production branch      | `main`          |
+   | Build command          | `npm run build` |
+   | Build output directory | `dist`          |
 4. 保存后每次 push 自动构建发布。Git 集成会自动生成 API token，无需 `wrangler login`。
 
 `wrangler.toml` 已配好，无需改动：
