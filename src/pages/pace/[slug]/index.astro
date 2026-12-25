@@ -1,6 +1,10 @@
 ---
 /**
  * `/pace/{race}/` — the goal-time index for one distance.
+ *
+ * The prose below the goal grid comes from `pace.json` (`summary` + `notes`).
+ * These pages are the hub for their long-tail goal pages, so they carry real
+ * pacing advice rather than only a list of links.
  */
 import Base from '../../../layouts/Base.astro';
 import { pace } from '../../../lib/data';
@@ -18,7 +22,7 @@ const path = `/pace/${race.slug}/`;
 
 const page: PageMeta = {
   title: `${race.title} Pace Chart — Goal Times, Pace and Splits`,
-  description: `Every goal time for the ${race.name}, with the pace you need per kilometre and per mile and the split for each kilometre.`,
+  description: `Every goal time for the ${race.name}, with the pace per kilometre and per mile and the split for each kilometre.`,
   path,
   h1: `${race.title} pace charts`,
   lede: `Choose a goal time for the ${race.name}. Every page shows the pace you need and the split for each kilometre.`,
@@ -45,7 +49,7 @@ const jsonld = jsonLdBlocks(breadcrumbJsonLd(crumbs));
 
     <div class="page-hero">
       <h1>{race.title} pace charts</h1>
-      <p>Choose a goal time for the {race.distanceLabel}. Every page shows the pace you need, the split for each kilometre and the times that goal implies for other distances.</p>
+      <p>Choose a goal time for the {race.name} ({race.distanceLabel}). Every page shows the pace you need, the split for each kilometre and the times that goal implies for other distances.</p>
     </div>
 
     <section class="section">
@@ -57,6 +61,30 @@ const jsonld = jsonLdBlocks(breadcrumbJsonLd(crumbs));
           </a>
         ))}
       </div>
+    </section>
+
+    <section class="section">
+      <h2>Pacing a {race.name}</h2>
+      <p>{race.summary}</p>
+      <div class="grid">
+        {race.notes.map((note) => (
+          <div class="card">
+            <h3>{note.title}</h3>
+            <p>{note.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Work out your own numbers</h2>
+      <p>
+        The <a href="/tools/pace-calculator/">pace calculator</a> takes any distance and any finish time, so it covers
+        course distances that are not exactly {race.distanceLabel}. If the course is hilly, the{' '}
+        <a href="/tools/grade-pace/">grade adjusted pace calculator</a> shows what the climbs cost you.
+        To change an existing recording rather than plan a race, the{' '}
+        <a href="/tools/viewer/">activity viewer</a> reads the file and shows what your watch actually recorded.
+      </p>
     </section>
 
     <section class="section">

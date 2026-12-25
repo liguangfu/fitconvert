@@ -1,5 +1,5 @@
 {
-  "heroTitle": "Your activity files, fixed in your browser",
+  "heroTitle": "Convert, repair and edit FIT, GPX and TCX files in your browser",
   "heroLede": "Convert between FIT, GPX, TCX, CSV and JSON, repair recordings that will not upload, and edit the parts of an activity you would rather change. Every file is parsed on your own device and never sent anywhere.",
   "primaryCta": { "label": "Convert a file", "href": "/convert/" },
   "secondaryCta": { "label": "Repair a corrupted FIT file", "href": "/tools/repair-fit/" },

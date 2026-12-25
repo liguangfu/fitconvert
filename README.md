@@ -6,7 +6,7 @@
 
 ---
 
-## 功能概览
+## 功能概览 
 
 | 类别 | 工具                              | 路径                        |
 | -- | ------------------------------- | ------------------------- |
@@ -50,14 +50,16 @@
 ├── public/                   # 原样拷贝到 dist/
 │   ├── _headers              # 安全头 + /_astro/* immutable 缓存
 │   ├── favicon.svg
-│   └── apple-touch-icon.png
+│   ├── favicon.ico           # 32×32，PNG-in-ICO
+│   ├── apple-touch-icon.png
+│   └── og-default.png        # 1200×630 社交预览图（og:image / twitter:image）
 ├── src/
 │   ├── data/                 # 内容唯一来源（文案、SEO、FAQ、结构化数据）
 │   │   ├── site.json         #   站点信息、导航、页脚
 │   │   ├── home.json         #   首页
 │   │   ├── tools.json        #   10 个工具（含脚本清单、FAQ、步骤）
 │   │   ├── convert.json      #   格式定义 + 8 个转换组合
-│   │   └── pace.json         #   5 个距离 × 目标时间
+│   │   └── pace.json         #   5 个距离 × 目标时间 + 距离页文案（summary / notes）
 │   ├── layouts/Base.astro    # 页面骨架：meta、OG、JSON-LD、脚本注入
 │   ├── components/
 │   │   ├── Header / Footer / Breadcrumb / Faq / Related / Steps / Dropzone
@@ -196,6 +198,14 @@ curl -sI https://sportfitfile.com/_astro/<带哈希的文件>.js | grep -i cache
 
 - key 填在 `src/scripts/config.js` 的 `window.SPORTFITFILE_MAP_KEY`（在 `lbs.qq.com` 申请并按域名限制）。留空则降级为 Canvas 自绘轨迹。**该文件对所有访客可见，不要放任何密钥。**
 - 开了 Cloudflare Web Analytics 或 JS 挑战后，需在 `public/_headers` 的 CSP `script-src` 里加 `https://static.cloudflareinsights.com`，否则脚本被拦。
+
+**SEO 与内容**
+
+- 社交预览图统一用 `public/og-default.png`（1200×630）。`Base.astro` 默认引用它；单页要换图时在 `PageMeta` 里给 `ogImage` / `ogImageAlt`，不要再改布局。
+- `noindex` 的页面（如 404）**不输出 canonical**——`Base.astro` 里 canonical 与 robots 在同一个条件分支。
+- `sitemap.xml` **不写 `lastmod`**：内容模型没有逐页修改日期，用构建日期给全部 URL 打同一个时间戳会让 Google 判定 lastmod 不可信。要加就先给数据加真实的 `updated` 字段。
+- 配速长尾页的 FAQ 模板（`pace.json` 的 `faq`）每一条都必须带至少一个占位符（`{time}` / `{pace}` / `{distanceKm}` / `{speed}`）。没有占位符的通用问题会在 41 个页面上完全重复，是程序化 SEO 最典型的降权信号。新增模板时用 `node` 跑一遍跨页去重检查。
+- `pace.json` 的 `races[].summary` / `notes` 是 `/pace/{race}/` 距离页的正文来源，改文案只改这里，不要写进 `.astro`。
 
 **缓存头**
 

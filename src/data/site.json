@@ -3,7 +3,7 @@
   "domain": "sportfitfile.com",
   "baseUrl": "https://sportfitfile.com",
   "tagline": "Convert, repair and edit your activity files",
-  "description": "Free browser-based tools for FIT, GPX and TCX activity files. Convert between formats, repair corrupted recordings, trim and edit activities. Your files never leave your device.",
+  "description": "Free browser-based tools for FIT, GPX and TCX activity files. Convert formats, repair corrupted recordings, trim and edit. Nothing leaves your device.",
   "locale": "en",
   "themeColor": "#fafaf8",
   "nav": [
@@ -48,8 +48,12 @@
         "links": [
           { "label": "FIT to GPX", "href": "/convert/fit-to-gpx/" },
           { "label": "FIT to TCX", "href": "/convert/fit-to-tcx/" },
+          { "label": "FIT to CSV", "href": "/convert/fit-to-csv/" },
+          { "label": "FIT to JSON", "href": "/convert/fit-to-json/" },
           { "label": "GPX to FIT", "href": "/convert/gpx-to-fit/" },
           { "label": "TCX to FIT", "href": "/convert/tcx-to-fit/" },
+          { "label": "GPX to TCX", "href": "/convert/gpx-to-tcx/" },
+          { "label": "TCX to GPX", "href": "/convert/tcx-to-gpx/" },
           { "label": "All conversions", "href": "/convert/" }
         ]
       },

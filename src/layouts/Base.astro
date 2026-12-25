@@ -24,6 +24,12 @@ interface Props {
 const { page, jsonld = [], scripts = [] } = Astro.props;
 
 const canonical = `${site.baseUrl}${page.path}`;
+// Social preview image. Absolute URL: crawlers and chat apps do not resolve
+// relative `og:image` values.
+const ogImage = `${site.baseUrl}${page.ogImage ?? '/og-default.png'}`;
+const ogImageAlt =
+  page.ogImageAlt ??
+  `${site.name} — ${site.tagline}. Free browser-based tools for FIT, GPX and TCX activity files.`;
 // JSON-LD is serialised into a <script> element, so a literal `</script>` in
 // the data would end the element early. Escape the angle brackets.
 const jsonLdText = (value: Record<string, unknown>) =>
@@ -37,20 +43,30 @@ const jsonLdText = (value: Record<string, unknown>) =>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{page.title}</title>
 <meta name="description" content={page.description}>
-<link rel="canonical" href={canonical}>
-<meta name="theme-color" content={site.themeColor}>
 {page.noindex
   ? <meta name="robots" content="noindex, follow">
-  : <meta name="robots" content="index, follow, max-image-preview:large">}
+  : <>
+      <meta name="robots" content="index, follow, max-image-preview:large">
+      <link rel="canonical" href={canonical}>
+    </>}
+<meta name="theme-color" content={site.themeColor}>
 <meta property="og:type" content={page.ogType ?? 'website'}>
 <meta property="og:site_name" content={site.name}>
 <meta property="og:title" content={page.title}>
 <meta property="og:description" content={page.description}>
 <meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={ogImageAlt}>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content={page.title}>
 <meta name="twitter:description" content={page.description}>
+<meta name="twitter:image" content={ogImage}>
+<meta name="twitter:image:alt" content={ogImageAlt}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href={stylesheetUrl}>
 {jsonld.map((item) => (

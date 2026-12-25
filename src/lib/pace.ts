@@ -101,6 +101,15 @@ export function distanceLabel(race: Race): string {
   return (race.meters / 1000).toFixed(3);
 }
 
+/**
+ * Distance in kilometres for prose, without trailing zeros: `42.195`,
+ * `21.0975`, `10`. `distanceLabel` is fixed-width because it is printed in the
+ * stat grid; this one is read inside a sentence.
+ */
+export function distanceProse(race: Race): string {
+  return String(Number((race.meters / 1000).toFixed(4)));
+}
+
 /** Average speed in km/h as a fixed 2-decimal string. */
 export function speedLabel(race: Race, seconds: number): string {
   return (race.meters / 1000 / (seconds / 3600)).toFixed(2);
@@ -136,6 +145,8 @@ export interface RaceWithGoals {
   title: string;
   meters: number;
   distanceLabel: string;
+  summary: string;
+  notes: Array<{ title: string; text: string }>;
   count: number;
   fastest: string;
   slowest: string;
@@ -163,6 +174,8 @@ export function raceWithGoals(race: Race): RaceWithGoals {
     title: race.title,
     meters: race.meters,
     distanceLabel: `${distanceLabel(race)} km`,
+    summary: race.summary,
+    notes: race.notes,
     count: pages.length,
     fastest: pages[0]?.timeLabel ?? '',
     slowest: pages[pages.length - 1]?.timeLabel ?? '',

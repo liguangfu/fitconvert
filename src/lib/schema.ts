@@ -90,6 +90,10 @@ export const raceSchema = z.object({
   title: z.string(),
   meters: z.number(),
   times: z.array(z.number()),
+  /** Prose shown on the `/pace/{race}/` index page. */
+  summary: z.string(),
+  /** Pacing advice blocks shown on the `/pace/{race}/` index page. */
+  notes: z.array(stepSchema),
 });
 
 export const paceSchema = z.object({

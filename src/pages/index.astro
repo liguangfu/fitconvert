@@ -5,7 +5,9 @@ import { home, groupedTools, pairCards, site } from '../lib/data';
 import { faqJsonLd, jsonLdBlocks, websiteJsonLd, type PageMeta } from '../lib/seo';
 
 const page: PageMeta = {
-  title: site.name,
+  // The home page is the highest-authority URL on the site, so the title
+  // carries the primary keyword instead of the bare brand name.
+  title: 'Free FIT to GPX Converter & Activity Tools | SportFitFile',
   description: site.description,
   path: '/',
   h1: home.heroTitle,

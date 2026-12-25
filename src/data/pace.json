@@ -17,6 +17,25 @@
         16200,
         17100,
         18000
+      ],
+      "summary": "The marathon is 42.195 km, and the pace you can hold for it is decided less by raw speed than by endurance and how well you fuel. Pace moves the finish time a lot at this distance: 4:30 per kilometre finishes in about 3:10, and every 5 seconds per kilometre you gain or lose is worth roughly three and a half minutes over the full distance.",
+      "notes": [
+        {
+          "title": "Open slower than goal pace",
+          "text": "The first five kilometres should feel almost too easy. Starting 10 seconds per kilometre faster than your goal pace rarely buys time, because the cost of slowing down later is larger than the gain."
+        },
+        {
+          "title": "Fuel before you feel empty",
+          "text": "Anything beyond two hours needs carbohydrate on board, and it works better taken early and steadily than in one large dose when you already feel flat. Rehearse it in training, with the same products you will use on race day."
+        },
+        {
+          "title": "Check cumulative time, not the watch average",
+          "text": "Each page lists the split for every kilometre and the time you should be at when you pass each marker. Comparing your watch against those numbers tells you early whether you are ahead or behind."
+        },
+        {
+          "title": "Hills change the pace you can hold",
+          "text": "A climb costs more than the descent gives back. Run the climbs by effort and use the grade adjusted pace calculator to see what a hilly course does to your finish time."
+        }
       ]
     },
     {
@@ -31,6 +50,25 @@
         7200,
         8100,
         9000
+      ],
+      "summary": "The half marathon is 21.0975 km, long enough that pacing mistakes show up in the last five kilometres but short enough to race hard. Five seconds per kilometre is worth about a minute and three quarters here, so the difference between a comfortable and an aggressive goal is smaller than at the marathon but still worth planning for.",
+      "notes": [
+        {
+          "title": "Treat it as a sustained threshold effort",
+          "text": "A half marathon sits close to the pace you can hold for an hour, stretched to twice that. If the goal pace feels impossible in the first three kilometres, the goal is wrong, not the day."
+        },
+        {
+          "title": "Warm up properly",
+          "text": "Unlike a marathon, there is no slow first half to settle into. Ten minutes of easy running and a few short strides before the start make the opening pace feel controlled instead of frantic."
+        },
+        {
+          "title": "Plan the last five kilometres",
+          "text": "Most of the time is lost after 16 km. Aim to arrive at that point on schedule rather than ahead of it, and let the final kilometres be the fastest part of the race if the legs allow it."
+        },
+        {
+          "title": "Fuel for anything past 75 minutes",
+          "text": "A fast half marathon can be run on water alone, but a slower one is long enough that a small carbohydrate intake helps. Decide in advance rather than when you start to struggle."
+        }
       ]
     },
     {
@@ -48,6 +86,25 @@
         3600,
         3900,
         4200
+      ],
+      "summary": "The 10K is 10 km of sustained hard running, and it is the distance where pacing discipline pays most visibly. Five seconds per kilometre is worth 50 seconds over the race, so a goal that looks modest on paper can still be several minutes apart from the one next to it.",
+      "notes": [
+        {
+          "title": "Hold back for the first two kilometres",
+          "text": "The opening of a 10K always feels easy, and that is exactly when runners overcook it. Settle into goal pace, check the cumulative time at the 2 km marker, and only then decide whether to press."
+        },
+        {
+          "title": "Race in even splits",
+          "text": "Even pacing is the most efficient way to run a 10K. The split table on each page gives you the exact time for every kilometre, so you can correct a slow or fast start within a lap or two."
+        },
+        {
+          "title": "Keep the cadence, shorten the stride",
+          "text": "When the legs tighten at 8 km, most runners slow down by overstriding. Shortening the stride and keeping the cadence usually holds the pace for longer."
+        },
+        {
+          "title": "Cool down before you stop",
+          "text": "A few minutes of easy jogging after the line helps recovery, especially if you are racing again within a few weeks."
+        }
       ]
     },
     {
@@ -62,6 +119,25 @@
         1800,
         2100,
         2400
+      ],
+      "summary": "The 5K is 5 km, short enough that the whole race is uncomfortable and long enough that a fast start still costs you. Five seconds per kilometre is worth 25 seconds here, so the goals on these pages are close together in pace but clearly different in how they feel.",
+      "notes": [
+        {
+          "title": "Do not sprint the first 400 metres",
+          "text": "The most common 5K mistake is starting at 1500 metre pace. Get to goal pace within the first 300 to 400 metres and hold it, rather than banking time you will give back with interest."
+        },
+        {
+          "title": "Warm up, because there is no slow opening",
+          "text": "Ten to fifteen minutes of easy running with a few strides at race pace makes a large difference to how the first kilometre feels."
+        },
+        {
+          "title": "Expect the last kilometre to be the hardest",
+          "text": "Time is lost in the final kilometre, not the first. Knowing your split for each kilometre in advance means you can tell the difference between normal discomfort and actually slowing down."
+        },
+        {
+          "title": "Use the calculator for odd distances",
+          "text": "Parkruns, track races and local 5K courses are rarely exactly 5 km. The pace calculator below handles any distance and any finish time."
+        }
       ]
     },
     {
@@ -79,25 +155,48 @@
         25200,
         27000,
         28800
+      ],
+      "summary": "The 50K is 50 km, the shortest of the standard ultra distances and usually run on trails rather than roads. Average pace matters far less than how you handle the terrain, the climbs and the aid stations, so the pace figures on these pages are a starting point rather than a plan.",
+      "notes": [
+        {
+          "title": "Pace by effort, not by the watch",
+          "text": "On trails the pace you can hold changes with every climb and descent. Use the splits as a rough guide for flat sections and let the terrain decide the rest."
+        },
+        {
+          "title": "Plan the aid stations",
+          "text": "Knowing what is at each aid station and how far apart they are removes a lot of the stress. Carry what you need between them and treat the stations as refuelling stops, not as a reason to skip eating."
+        },
+        {
+          "title": "Walking breaks are part of the plan",
+          "text": "Many 50K runners walk the steep climbs from the start rather than waiting until they are exhausted. Short, regular walking breaks cost less than one long collapse."
+        },
+        {
+          "title": "Expect the distance to be longer than 50 km",
+          "text": "Trail courses are measured along the course but runners cover more ground, and GPS watches usually record more than the official distance. Build a margin into your goal time."
+        }
       ]
     }
   ],
   "pageTitle": "{raceTitle} in {time} — Pace, Splits and Finish Time",
-  "pageDescription": "Running a {race} in {time}? That is a pace of {pace} per kilometre. See the split times for every kilometre, the equivalent race times and the pace you need to hold.",
+  "pageDescription": "Running a {race} in {time}? That is {pace} per kilometre. See the split for every kilometre and the equivalent times for other distances.",
   "pageH1": "{raceTitle} in {time}",
   "pageLede": "A {race} in {time} is {pace} per kilometre, or {paceMile} per mile. Below are the split times for every kilometre, the pace you need to hold and the equivalent finish times for other distances.",
   "faq": [
     {
       "q": "What pace do I need for a {race} in {time}?",
-      "a": "You need to hold {pace} per kilometre, which is {paceMile} per mile, for the whole {distance}."
+      "a": "You need to hold {pace} per kilometre, which is {paceMile} per mile, for the whole {distanceKm} km. That is an average speed of {speed} km/h."
     },
     {
-      "q": "Is that pace realistic for me?",
-      "a": "Compare it with a recent race. The projections below show what the same fitness gives you at other distances, so you can see whether the goal is a stretch or a comfortable step."
+      "q": "Is {time} a realistic {race} goal?",
+      "a": "A {time} {race} means holding {pace} per kilometre for {distanceKm} km. Compare it with a recent race: the projections in the calculator below show what the same fitness gives you at other distances, so you can see whether {time} is a stretch or a comfortable step."
     },
     {
-      "q": "Should I run the whole race at the same pace?",
-      "a": "Most runners do better starting a little slower than goal pace and finishing faster. On a hilly course, use the grade adjusted pace calculator to see what the climbs will cost you."
+      "q": "Should I run every kilometre of a {time} {race} at {pace}?",
+      "a": "Most runners do better starting a little slower than {pace} and finishing faster. On a hilly course, use the grade adjusted pace calculator to see what the climbs will cost you."
+    },
+    {
+      "q": "How fast is {pace} per kilometre for a {race}?",
+      "a": "{pace} per kilometre is {paceMile} per mile, or {speed} km/h. Change the distance or the finish time in the calculator below and the splits recalculate."
     }
   ]
 }

@@ -18,6 +18,10 @@ export interface PageMeta {
   /** Visible intro paragraph under the heading. */
   lede?: string;
   ogType?: string;
+  /** Site-absolute path to a 1200x630 preview image. Defaults to `/og-default.png`. */
+  ogImage?: string;
+  /** Alt text for the preview image. */
+  ogImageAlt?: string;
   noindex?: boolean;
 }
 
@@ -62,6 +66,44 @@ export function webAppJsonLd(
 
 export function toolJsonLd(tool: Tool): Record<string, unknown> {
   return webAppJsonLd(tool.h1, tool.path, tool.description);
+}
+
+/**
+ * The publishing entity behind the site.
+ *
+ * `sameAs` points at the public source repository, which is the only
+ * verifiable external identity this site has. Add more profiles here (and
+ * nowhere else) if the project gains them.
+ */
+export const REPOSITORY_URL = 'https://github.com/liguangfu/fitconvert';
+
+export function organizationJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.name,
+    url: site.baseUrl,
+    description: site.description,
+    logo: `${site.baseUrl}/apple-touch-icon.png`,
+    sameAs: [REPOSITORY_URL],
+  };
+}
+
+/** `AboutPage` for `/about/`, with the organisation as its subject. */
+export function aboutPageJsonLd(description: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${site.name}`,
+    url: `${site.baseUrl}/about/`,
+    description,
+    mainEntity: {
+      '@type': 'Organization',
+      name: site.name,
+      url: site.baseUrl,
+      sameAs: [REPOSITORY_URL],
+    },
+  };
 }
 
 /** Omit the FAQ block entirely when a page has no questions. */

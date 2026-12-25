@@ -16,6 +16,7 @@ import { scriptUrls } from '../../lib/assets';
 import {
   allRacesWithGoals,
   buildSplits,
+  distanceProse,
   fill,
   type RaceWithGoals,
 } from '../../lib/pace';
@@ -52,7 +53,10 @@ const replacements = {
   time: goal.timeLabel,
   pace: goal.paceLabel,
   paceMile: goal.paceMileLabel,
-  distance: goal.distanceLabel,
+  // Prose forms: no trailing zeros, and the average speed. Every FAQ template
+  // carries at least one of these, so no two goal pages share a question.
+  distanceKm: distanceProse(race),
+  speed: goal.speedLabel,
 };
 
 const faq: Qa[] = pace.faq.map((item) => ({

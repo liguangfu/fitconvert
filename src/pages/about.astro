@@ -2,7 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { site } from '../lib/data';
-import type { Crumb, PageMeta } from '../lib/seo';
+import {
+  aboutPageJsonLd,
+  breadcrumbJsonLd,
+  jsonLdBlocks,
+  organizationJsonLd,
+  REPOSITORY_URL,
+  type Crumb,
+  type PageMeta,
+} from '../lib/seo';
 
 const page: PageMeta = {
   title: `About ${site.domain} — Browser-Based Activity File Tools`,
@@ -14,9 +22,15 @@ const page: PageMeta = {
 };
 
 const crumbs: Crumb[] = [{ label: 'Home', href: '/' }, { label: 'About' }];
+
+const jsonld = jsonLdBlocks(
+  organizationJsonLd(),
+  aboutPageJsonLd(page.description),
+  breadcrumbJsonLd(crumbs),
+);
 ---
 
-<Base page={page}>
+<Base page={page} jsonld={jsonld}>
   <div class="container">
     <Breadcrumb crumbs={crumbs} />
 
@@ -46,7 +60,8 @@ const crumbs: Crumb[] = [{ label: 'Home', href: '/' }, { label: 'About' }];
       </p>
       <p>
         This is not a policy choice bolted on afterwards, it is how the tools are built. A route can
-        show where you live, so the safest place to process it is on your own machine.
+        show where you live, so the safest place to process it is on your own machine. The
+        <a href="/privacy/">privacy page</a> spells out what the site does and does not collect.
       </p>
 
       <h2>How the FIT codec works</h2>
@@ -58,8 +73,11 @@ const crumbs: Crumb[] = [{ label: 'Home', href: '/' }, { label: 'About' }];
         through an intermediate format.
       </p>
       <p>
-        The output is checked against Garmin's own decoder as part of the test suite, so a file this
-        site writes is a file Garmin's tools can read.
+        The message and field definitions follow the public
+        <a href="https://developer.garmin.com/fit/" rel="noopener">FIT protocol documentation</a>{' '}
+        published by Garmin, which is the reference every device and platform implements. The output
+        of this codec is checked against Garmin's own decoder as part of the test suite, so a file
+        this site writes is a file Garmin's tools can read.
       </p>
 
       <h2>What this site does not do</h2>
@@ -77,6 +95,28 @@ const crumbs: Crumb[] = [{ label: 'Home', href: '/' }, { label: 'About' }];
         <li><strong>TCX</strong> — Garmin's XML activity format, which keeps laps.</li>
         <li><strong>CSV</strong> and <strong>JSON</strong> — for spreadsheets and scripts.</li>
       </ul>
+
+      <h2>Who builds it</h2>
+      <p>
+        {site.name} is an independent project, built and maintained by one developer. There is no
+        company behind it and no investor roadmap — the tools exist because the files are awkward and
+        the existing options either upload your activity or paywall the part you need.
+      </p>
+      <p>
+        The site is a static build with no server-side processing, which is why it can afford to be
+        free and why it can promise that nothing is uploaded: there is nowhere for a file to go. The
+        source is public at <a href={REPOSITORY_URL} rel="noopener">github.com/liguangfu/fitconvert</a>,
+        so you can read exactly what runs in your browser, check how a file is parsed, or build the
+        site yourself.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Bug reports, format requests and corrections are all welcome. The quickest way to reach the
+        maintainer is to open an issue on{' '}
+        <a href={`${REPOSITORY_URL}/issues`} rel="noopener">the issue tracker</a>, which keeps the
+        conversation public so that other people with the same problem can find it.
+      </p>
     </div>
   </div>
 </Base>
